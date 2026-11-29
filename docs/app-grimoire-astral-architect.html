@@ -9,8 +9,9 @@
   <meta property="og:description" content="Grimoire: Astral Architect (In development) by Grims Studio: Cozy base-builder / idle RPG with gesture-based spell casting, familiar bonding, and alchemical crafting. 100% offline game built with .NET " />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="./og-preview.png" />
-  <style>html.js-fade body{opacity:0}html.js-fade.page-ready body{opacity:1;transition:opacity .34s ease}</style>
+  <style>html.js-fade body{opacity:0}html.js-fade.page-ready body{opacity:1;transition:opacity .4s ease}</style>
   <script>document.documentElement.classList.add('js-fade');setTimeout(function(){document.documentElement.classList.add('page-ready')},1600);</script>
+  <link rel="modulepreload" href="./anime.esm.min.js" />
   <link rel="stylesheet" href="./style.css" />
   <link rel="stylesheet" href="./story.css" />
   <link rel="icon" href="./grims-mark.svg" type="image/svg+xml" />
@@ -18,7 +19,11 @@
 </head>
 <body class="has-story-foot">
   <a class="skip-link" href="#main">Skip to content</a>
-
+True
+  <a class="back-fox" href="./index.html#q1-quiet" aria-label="Back to the story">
+    <svg class="story-foot__fox" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="12" cy="5" rx="3" ry="3.2" fill="#FF8A3D"/><path d="M10.6 5.6L8.7 3.4c-.4.4-.4 1 .1 1.4l1 1.2c.4-.3.7-.1.8.3"/><path d="M13.4 5.6L15.3 3.4c.4.4.3 1-.2 1.4l-1 1.2c-.4-.3-.7-.1-.8.3"/><circle cx="9" cy="12" r="1.8" fill="#00E5A0"/><circle cx="15" cy="12" r="1.8" fill="#00E5A0"/><path d="M10.8 13.6h2.4"/><path d="M11.6 15.2h1.2"/><path d="M12 17q-1.2 1.6-2.4 2.6"/></svg>
+    <span class="back-fox__label">Back to the story</span>
+  </a>
   <main id="main">
 
     <section class="block download-hero hero-load section-fox" aria-label="Grimoire: Astral Architect">
@@ -152,15 +157,16 @@
     <div class="wrap footer-inner">
       <img class="footer-logo" src="./grims-logo-horizontal.svg" alt="Grims Studio" height="30" />
       <nav aria-label="Footer">
-        <a href="./index.html">Home</a>
-        <a href="./applications.html">Applications</a>
+        <a href="./index.html">The story</a>
+        <a href="./applications.html">Work</a>
         <a href="./about.html">About</a>
+        <a href="./studio.html">Studio</a>
         <a href="mailto:jaredselasiegallant@gmail.com">Email</a><a href="https://linkedin.com/in/jared-gallant" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </nav>
       <span class="quiet" style="margin-left:auto">© 2026 Grims Studio · Static site</span>
     </div>
   </footer>
-  <script src="./transitions.js" defer></script>
-
+  <script type="module" src="./transitions.js"></script>
+  <script type="module" src="./pages.js"></script>
 </body>
 </html>

@@ -1,24 +1,20 @@
 /* ============================================================
-   Grims Studio — Story page (home) styles
+   Grims Studio — Story page (home) + shared story chrome
    Scroll-driven storytelling. Cyber-Clinical dark theme.
 
-   Scope: every rule below is pinned under .story-page so it never
-   bumps into assets/style.css (the inner pages keep that theme).
+   Scope: the story rules are pinned under .story-page. The chrome at
+   the bottom (.story-foot, .back-fox, page transitions) is global because
+   inner pages use it too.
 
    Timing edit guide
    =================
-   --dur-* variables live in assets/style.css (the motion roster).
-   --bg-0 / --bg-1 are the obsidian base palette.
-   --accent = electric vermilion #FF4D2D | --cyan = bioluminescent #00E5A0
-   --ink / --ink-soft = warm text on obsidian.
-
-   Edit these numbers to retune the story:
-     --fox-wake-at     scroll progress where the fox first wakes (0..1)
-     --fox-point-at    scroll progress where the fox points (0..1)
-     --reveal-offset   how far into the viewport a .reveal should trigger
+   Animation timing lives in assets/story.js (HERO_*, REVEAL_*).
+   Colours come from assets/style.css:
+     --accent = electric vermilion | --cyan = bioluminescent green
+   Per-chapter palettes are the [data-act] blocks below.
    ============================================================ */
 
-/* ---------- page shell: the whole story scrolls as one world ---------- */
+/* ---------- page shell ---------- */
 .story-page {
   margin: 0;
   padding: 0;
@@ -32,16 +28,15 @@
   -webkit-overflow-scrolling: touch;
 }
 
-/* one world, chapters stack without gaps */
 .story-wrap {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   width: 100%;
 }
 
-/* ---------- parallax layers (absolute, chip away as you scroll) ---------- */
+/* ---------- ambient scenes (parallax + cursor light) ---------- */
 .story-page .scene {
   position: absolute;
   inset: 0;
@@ -49,287 +44,202 @@
   will-change: transform;
   z-index: 0;
 }
-/* dot-matrix blueprint grid (lights up near cursor) */
+
+/* dot-matrix blueprint grid, lit near the cursor */
 .story-page .scene::before {
   content: "";
   position: absolute;
   inset: 0;
   background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 24px 24px;
-  mask-image: radial-gradient(130% 90% at var(--glow-x, 50%) var(--glow-y, 50%), #000 55%, transparent 100%);
-  -webkit-mask-image: radial-gradient(130% 90% at var(--glow-x, 50%) var(--glow-y, 50%), #000 55%, transparent 100%);
+  mask-image: radial-gradient(130% 90% at var(--glow-x, 50%) var(--glow-y, 40%), #000 52%, transparent 100%);
+  -webkit-mask-image: radial-gradient(130% 90% at var(--glow-x, 50%) var(--glow-y, 40%), #000 52%, transparent 100%);
 }
-/* ambient gradient blob that drifts */
+
+/* ambient colour blob */
 .story-page .scene::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at var(--bgx, 50%) var(--bgy, 50%), var(--bgc, var(--bg-1))), transparent;
-  opacity: 0.30;
+  background: radial-gradient(circle at var(--bgx, 50%) var(--bgy, 40%), var(--bgc, var(--bg-1)), transparent 62%);
+  opacity: 0.32;
+  transition: opacity 0.7s ease;
   will-change: transform, opacity;
 }
+.story-page .chapter:hover .scene::after { opacity: 0.5; }
 
-/* ---------- chapters (full viewport each) ---------- */
+/* near layer: diagonal survey lines */
+.story-page .scene--near {
+  background-image: repeating-linear-gradient(
+    115deg,
+    transparent 0 69px,
+    rgba(255, 255, 255, 0.028) 69px 70px
+  );
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+
+/* ---------- chapters ---------- */
 .story-page .chapter {
   position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   width: 100%;
   min-height: 100vh;
   box-sizing: border-box;
-  /* bottom padding keeps the fixed marker nav off the CTA */
-  padding: 4vh 1.2rem calc(5.5rem + env(safe-area-inset-bottom));
-  scroll-snap-align: start;
-  overflow: hidden;
+  padding: 7rem 1.6rem 6.5rem;
+  overflow: clip; /* clip, not hidden: keeps the sticky pin working */
 }
 .story-page .chapter::before {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(90% 70% at var(--act-x, 50%) 16%, var(--act-a, #121215), transparent 72%),
+    radial-gradient(90% 70% at var(--act-x, 50%) 12%, var(--act-a, #121215), transparent 70%),
     var(--act-b, #16161b);
   box-shadow: inset 0 0 220px rgba(255, 255, 255, 0.02);
 }
 
-/* Each chapter carries its own palette. The scenes and the hover state read
-   these variables, so the world changes hue as the story advances. */
+/* one palette per act: the world shifts hue as the story advances */
 .story-page .chapter[data-act="quiet"] {
-  --act-a: #121215; --act-b: #0d0f14; --act-x: 30%;
+  --act-a: #121215; --act-b: #0d0f14; --act-x: 28%;
   --bgc: rgba(0, 229, 160, 0.10);
 }
 .story-page .chapter[data-act="us"] {
-  --act-a: #1a131a; --act-b: #121215; --act-x: 68%;
-  --bgc: rgba(255, 77, 45, 0.12);
+  --act-a: #1a131a; --act-b: #121215; --act-x: 70%;
+  --bgc: rgba(255, 77, 45, 0.13);
 }
 .story-page .chapter[data-act="make"] {
-  --act-a: #1d1413; --act-b: #121215; --act-x: 42%;
-  --bgc: rgba(255, 77, 45, 0.16);
+  --act-a: #1d1413; --act-b: #121215; --act-x: 38%;
+  --bgc: rgba(255, 77, 45, 0.17);
 }
 .story-page .chapter[data-act="studio"] {
-  --act-a: #101a19; --act-b: #121215; --act-x: 58%;
-  --bgc: rgba(0, 229, 160, 0.14);
+  --act-a: #101a19; --act-b: #121215; --act-x: 62%;
+  --bgc: rgba(0, 229, 160, 0.15);
+}
+.story-page .chapter[data-act="pillars"] {
+  --act-a: #101a1a; --act-b: #0d0f14; --act-x: 50%;
+  --bgc: rgba(0, 229, 160, 0.13);
+}
+.story-page .chapter[data-act="join"] {
+  --act-a: #1a1410; --act-b: #121215; --act-x: 44%;
+  --bgc: rgba(255, 154, 77, 0.14);
 }
 .story-page .chapter[data-act="end"] {
   --act-a: #151216; --act-b: #0d0f14; --act-x: 50%;
-  --bgc: rgba(255, 77, 45, 0.16);
+  --bgc: rgba(255, 77, 45, 0.17);
 }
 
-/* opening chapter: 170vh of scroll, content pinned for the performance */
-.story-page .chapter--hero {
-  min-height: 170vh;
-  padding: 0;
-  display: block;
-  justify-content: flex-start;
-  /* `clip` (not `hidden`) so the sticky hero-pin can still stick */
-  overflow: clip;
-}
-.story-page .hero-pin {
-  position: sticky;
-  top: 0;
-  min-height: 100vh;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 4vh 1.2rem calc(5.5rem + env(safe-area-inset-bottom));
-}
-.story-page .chapter--hero .fox-stage {
-  flex: 0 0 auto;
-}
-
-/* ---------- chapter head ---------- */
-.story-page .chapter-head {
+/* ---------- chapter layout ---------- */
+.story-page .chapter-inner {
   position: relative;
   z-index: 2;
-  text-align: center;
-  max-width: 1200px;
-  padding: 2rem 1.5rem 1rem;
-}
-.story-page .chapter-head .eyebrow {
-  font: 600 11px/1.4 monospace;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--cyan);
-}
-.story-page .chapter-head h1,
-.story-page .chapter-head .chapter-title {
-  font: 900 clamp(40px, 8vw, 96px)/1.02 Georgia, "Public Sans", serif;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  margin: 0.4rem 0 0.6rem;
-}
-.story-page .chapter-head { transition: transform 0.5s var(--ease-out); }
-.story-page .chapter:hover .chapter-head { transform: translateY(-2px); }
-.story-page .chapter-head .pitch {
-  font-family: "Public Sans", "Inter", sans-serif;
-  font-size: clamp(15px, 2vw, 19px);
-  line-height: 1.6;
-  color: var(--ink-soft);
-  max-width: 34em;
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  width: min(1120px, 100%);
   margin: 0 auto;
 }
+/* alternate sides so the eye keeps moving */
+.story-page .chapter:nth-of-type(even) .chapter-art { order: 2; }
+.story-page .chapter:nth-of-type(even) .chapter-copy { order: 1; }
 
-/* ---------- lede (the mapped line, punchy) ---------- */
-.story-page .lede {
-  font-family: Georgia, "Public Sans", serif;
-  font-size: clamp(17px, 2.4vw, 24px);
-  line-height: 1.7;
-  text-align: center;
-  color: var(--ink);
-  max-width: 30em;
-  margin: 0.4rem 1rem 2.5rem;
-}
-.story-page .lede strong { color: var(--accent); }
-
-/* ---------- chapter navigation (back to story + next chapter) ---------- */
-.story-page .chapter-nav {
+.story-page .chapter-art {
   position: relative;
-  z-index: 3;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  display: grid;
+  place-items: center;
+  min-height: clamp(250px, 42vh, 430px);
   width: 100%;
-  max-width: 900px;
-  padding: 0.7rem 1.5rem 0;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.story-page .chapter-nav .back,
-.story-page .chapter-nav .next {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 1rem;
-  border-radius: 8px;
-  font: 600 12px/1.2 "Public Sans", "Inter", sans-serif;
-  background: rgba(28, 28, 34, 0.55);
-  border: 1px solid var(--line-strong);
-  color: var(--ink-soft);
-  text-decoration: none;
-  transition: transform var(--dur-fast) ease, background var(--dur-fast) ease,
-              color var(--dur-fast) ease, border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
-}
-.story-page .chapter-nav .back span,
-.story-page .chapter-nav .next span { text-transform: uppercase; letter-spacing: 0.12em; font-size: 11px; }
-
-.story-page .chapter-nav .back:hover,
-.story-page .chapter-nav .next:hover {
-  transform: translateY(-1px);
-  background: rgba(28, 28, 34, 0.78);
-  color: var(--ink);
-  border-color: rgba(255, 255, 255, 0.3);
-}
-.story-page .chapter-nav .back:focus-visible,
-.story-page .chapter-nav .next:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 2px;
 }
 
-/* ---------- fox (protagonist) ---------- */
-/* Reset the shared .fox-stage panel from style.css: the story page does not
-   want its 380px panel, grid centring, clipping or gradient plate. */
+/* the bespoke ornament sits behind the fox */
+.story-page .chapter-visual {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0.85;
+  pointer-events: none;
+  will-change: transform;
+}
+.story-page .chapter[data-act="make"] .chapter-visual { opacity: 0.95; }
+
 .story-page .fox-stage {
   position: relative;
-  flex: 0 0 auto;
-  min-height: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 0;
   overflow: visible;
   border-radius: 0;
-  z-index: 2;
+  will-change: transform;
 }
 .story-page .fox-stage::before { display: none; }
-.story-page .fox-stage .fox { width: auto; cursor: pointer; }
-/* Height-driven so the fox always fits its chapter; the viewBox keeps the
-   square aspect (width follows height). */
 .story-page .fox-stage svg {
   display: block;
   width: auto;
-  height: clamp(190px, 32vh, 360px);
-  filter: drop-shadow(0 18px 40px rgba(255, 77, 45, 0.18));
+  height: clamp(160px, 26vh, 280px);
+  filter: drop-shadow(0 18px 40px rgba(255, 77, 45, 0.2));
 }
-.story-page .chapter--hero .fox-stage svg { height: clamp(210px, 36vh, 400px); }
-/* Sleeping: hide the open eyes, show the closed-eye arcs + drifting z's. */
-.story-page .fox--sleeping .fx-eyes,
-.story-page .fox-stage.is-sleeping .fx-eyes { opacity: 0; }
-.story-page .fox--sleeping .fx-squint,
-.story-page .fox-stage.is-sleeping .fx-squint { opacity: 1; }
-.story-page .fox--sleeping .fx-head { transform: rotate(-4deg) translateY(3px); }
-.story-page .fox--sleeping .fx-ear { transform: rotate(-16deg); }
-.story-page .fox--sleeping .fx-tail { transform: rotate(6deg); }
-.story-page .fox-stage.is-sleeping::after {
-  content: "z  z";
-  position: absolute;
-  top: 2%;
-  right: 4%;
-  font: 700 20px/1 var(--font-display, Georgia, serif);
+.story-page .fox-stage .fox { cursor: default; }
+
+/* ---------- copy ---------- */
+.story-page .chapter-copy { min-width: 0; }
+
+.story-page .eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.9rem;
+  font: 600 11px/1.4 var(--font-mono);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
   color: var(--cyan);
-  letter-spacing: 0.2em;
-  opacity: 0.8;
-  pointer-events: none;
-  animation: zdrift 3.4s ease-in-out infinite;
 }
-@keyframes zdrift {
-  0%, 100% { transform: translateY(0); opacity: 0.6; }
-  50% { transform: translateY(-10px); opacity: 0.95; }
-}
-
-/* Awake idle (chapters 2–5, and the hero once the stretch settles). */
-.story-page .fox--awake .fx-eyes,
-.story-page .fox-stage.is-awake .fx-eyes { animation: blink 6s ease-in-out infinite; }
-.story-page .fox--awake .fx-tail { animation: tailSway 6s ease-in-out infinite alternate; }
-.story-page .fox--awake .fx-body { animation: breath 5s ease-in-out infinite alternate; }
-/* pointing toward the next chapter */
-.story-page .fox--point .fx-head { transform: rotate(14deg) translateX(6px); animation: headBob 3s ease-in-out infinite; }
-.story-page .fox--point .fx-ear { animation: earPerk 3s ease-in-out infinite; }
-.story-page .fox--point .fx-body { animation: breath 4s ease-in-out infinite alternate; }
-
-@keyframes breath {
-  0% { transform: scaleY(0.985) translateY(2px); }
-  100% { transform: scaleY(1.015) translateY(-2px); }
-}
-@keyframes tailSway {
-  0% { transform: rotate(6deg); }
-  50% { transform: rotate(-8deg); }
-  100% { transform: rotate(6deg); }
-}
-@keyframes blink {
-  0%, 99% { transform: scaleY(1); }
-  99.5% { transform: scaleY(0.15); }
-  100% { transform: scaleY(1); }
-}
-@keyframes headBob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
-}
-@keyframes earPerk {
-  0%, 100% { transform: rotate(16deg); }
-  50% { transform: rotate(26deg); }
+.story-page .eyebrow__num {
+  color: var(--ink-soft);
+  padding: 0.28rem 0.55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  letter-spacing: 0.16em;
+  font-size: 10px;
+  white-space: nowrap;
 }
 
-/* ---------- staggered reveals (text, cards, images) ----------
-   The hidden state is gated on `html.js-fade`, which build.py's inline head
-   script adds before first paint. Without JS the class never appears, so the
-   story is always readable instead of a page of invisible text. */
-.story-page .reveal {
-  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 90ms);
+.story-page .chapter-title {
+  font: 900 clamp(34px, 5.4vw, 70px)/1.02 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 1rem;
+  text-wrap: balance;
 }
-html.js-fade .story-page .reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  will-change: opacity, transform;
+.story-page .pitch {
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.7vw, 18px);
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 46ch;
+  margin: 0 0 1.2rem;
 }
-html.js-fade .story-page .reveal.in,
-html.js-fade .story-page .reveal.is-visible,
-html.js-fade .story-page .reveal.enter {
-  opacity: 1;
-  transform: none;
+.story-page .lede {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(17px, 2.1vw, 22px);
+  line-height: 1.45;
+  color: var(--accent);
+  max-width: 34ch;
+  margin: 0 0 1.8rem;
+}
+
+.story-page .chapter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.4rem;
 }
 
 /* ---------- CTA ---------- */
@@ -337,38 +247,377 @@ html.js-fade .story-page .reveal.enter {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   box-sizing: border-box;
-  padding: 0.8rem 1.7rem;
+  padding: 0.85rem 1.6rem;
   border-radius: 10px;
-  font: 600 15px/1.2 "Public Sans", "Inter", sans-serif;
-  background: linear-gradient(135deg, var(--accent) 0%, #FF9A4D 100%);
-  color: #0E0A06;
+  font: 650 14px/1.2 var(--font-body);
+  letter-spacing: 0.01em;
+  background: linear-gradient(135deg, var(--accent) 0%, #ff9a4d 100%);
+  color: #0e0a06;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   box-shadow: 0 0 0 rgba(255, 77, 45, 0);
   transition: transform var(--dur-fast) ease, box-shadow var(--dur-fast) ease,
-              filter var(--dur-fast) ease, color var(--dur-fast) ease;
+              filter var(--dur-fast) ease;
 }
 .story-page .lead-btn:hover,
 .story-page .lead-btn:focus-visible {
-  transform: translateY(-2px);
-  box-shadow: 0 0 0 5px rgba(255, 77, 45, 0.18), 0 8px 24px rgba(255, 77, 45, 0.35);
-  filter: brightness(1.03);
+  box-shadow: 0 0 0 5px rgba(255, 77, 45, 0.16), 0 10px 28px rgba(255, 77, 45, 0.32);
+  filter: brightness(1.04);
   outline: none;
 }
-/* Icons inside the CTA and the chapter links must never stretch the flex row. */
-.story-page .lead-btn svg,
-.story-page .chapter-nav svg {
-  width: 17px;
-  height: 17px;
-  flex: 0 0 auto;
-}
-.story-page .lead-btn { white-space: nowrap; }
+.story-page .lead-btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
 
-/* ---------- marker dots (story progress) ---------- */
-/* Fixed progress spine: five dots that jump between chapters. It is the
-   home page's only chrome, so it stays put while the world scrolls. */
+/* ---------- chapter nav (in-story) ---------- */
+.story-page .chapter-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.story-page .chapter-nav .back,
+.story-page .chapter-nav .next {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  font: 600 10px/1.2 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: rgba(28, 28, 34, 0.55);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease,
+              border-color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+.story-page .chapter-nav .back:hover,
+.story-page .chapter-nav .next:hover {
+  transform: translateY(-1px);
+  background: rgba(28, 28, 34, 0.85);
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+.story-page .chapter-nav svg { width: 14px; height: 14px; flex: 0 0 auto; }
+.story-page .chapter-nav .next { color: var(--cyan); border-color: rgba(0, 229, 160, 0.32); }
+.story-page .chapter-nav .next:hover { background: rgba(0, 229, 160, 0.12); }
+
+/* ---------- hero ---------- */
+.story-page .chapter--hero {
+  min-height: 170vh;
+  padding: 0;
+  display: block;
+}
+.story-page .hero-pin {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4vh 1.4rem 4rem;
+}
+.story-page .chapter-inner--hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+  width: min(900px, 100%);
+}
+.story-page .chapter-inner--hero .chapter-art {
+  min-height: 0;
+  width: auto;
+}
+.story-page .chapter-inner--hero .fox-stage svg {
+  height: clamp(190px, 32vh, 330px);
+}
+.story-page .chapter-inner--hero .chapter-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.story-page .chapter-inner--hero .eyebrow { justify-content: center; }
+.story-page .chapter-inner--hero .chapter-title {
+  font-size: clamp(40px, 7.2vw, 96px);
+  max-width: 14ch;
+}
+.story-page .chapter-inner--hero .pitch { max-width: 38ch; }
+.story-page .chapter-inner--hero .lede { max-width: none; margin-bottom: 1.4rem; }
+.story-page .chapter-inner--hero .chapter-actions { justify-content: center; }
+
+.story-page .hero-orbit {
+  position: absolute;
+  width: min(620px, 88vw);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+}
+.story-page .hero-orbit svg { width: 100%; height: 100%; overflow: visible; }
+
+.story-page .scroll-hint {
+  margin: 1.4rem 0 0;
+  font: 600 10px/1.4 var(--font-mono);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.story-page .scroll-hint span {
+  display: inline-block;
+  animation: hintBounce 2.4s ease-in-out infinite;
+}
+@keyframes hintBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(5px); opacity: 1; }
+}
+
+/* ---------- sleeping / awake states ---------- */
+.story-page .fox--sleeping .fx-eyes { opacity: 0; }
+.story-page .fox--sleeping .fx-squint { opacity: 1; }
+.story-page .fox--sleeping .fx-head { transform: rotate(-4deg) translateY(3px); }
+.story-page .fox--sleeping .fx-ear { transform: rotate(-16deg); }
+.story-page .fox--sleeping .fx-tail { transform: rotate(6deg); }
+
+.story-page .zzz {
+  position: absolute;
+  top: 2%;
+  right: 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  pointer-events: none;
+  font: 700 clamp(14px, 2vw, 20px)/1 var(--font-display);
+  color: var(--cyan);
+  letter-spacing: 0.1em;
+}
+.story-page .zzz span { display: block; animation: zdrift 3.6s ease-in-out infinite; }
+.story-page .zzz span:nth-child(2) { animation-delay: 0.5s; opacity: 0.75; font-size: 0.85em; }
+.story-page .zzz span:nth-child(3) { animation-delay: 1s; opacity: 0.55; font-size: 0.7em; }
+@keyframes zdrift {
+  0%, 100% { transform: translate(0, 0); opacity: 0.4; }
+  50% { transform: translate(4px, -9px); opacity: 0.95; }
+}
+
+/* ---------- chapter ornament styles ---------- */
+.story-page .visual-svg {
+  width: min(100%, 400px);
+  height: auto;
+  overflow: visible;
+}
+.story-page .v-line {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.55;
+}
+.story-page .v-line--faint { opacity: 0.18; stroke: var(--ink); }
+.story-page .v-blob {
+  fill: rgba(255, 77, 45, 0.07);
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  opacity: 0.8;
+}
+.story-page .v-ghost { fill: none; stroke: none; opacity: 0; }
+.story-page .v-node circle:first-child {
+  fill: rgba(18, 18, 21, 0.9);
+  stroke: var(--ink-soft);
+  stroke-width: 1.2;
+}
+.story-page .v-node circle:nth-child(2) { fill: var(--cyan); }
+.story-page .v-node path { fill: none; stroke: var(--ink-soft); stroke-width: 1.4; stroke-linecap: round; }
+.story-page .v-node--alt circle:nth-child(2) { fill: var(--accent); }
+.story-page .v-cross {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 1;
+}
+.story-page .v-dot { fill: var(--cyan); }
+.story-page .plane path { fill: var(--ink); opacity: 0.92; }
+.story-page .plane .plane__fold { fill: none; stroke: var(--accent); stroke-width: 2; }
+
+/* work chapter: three mini app cards */
+.story-page .visual-board {
+  position: relative;
+  width: min(100%, 380px);
+  aspect-ratio: 1;
+}
+.story-page .mini-card {
+  position: absolute;
+  width: min(46%, 168px);
+  padding: 0.85rem;
+  border-radius: 14px;
+  background: rgba(28, 28, 34, 0.82);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  will-change: transform;
+}
+.story-page .mini-card--a { left: 2%; top: 8%; }
+.story-page .mini-card--b { right: 0; top: 30%; z-index: 2; border-color: rgba(255, 77, 45, 0.4); }
+.story-page .mini-card--c { left: 16%; bottom: 4%; }
+.story-page .mini-card__bar {
+  height: 4px;
+  width: 34%;
+  border-radius: 99px;
+  background: var(--accent);
+  opacity: 0.8;
+}
+.story-page .mini-card--b .mini-card__bar { background: var(--cyan); }
+.story-page .mini-card__mono {
+  font: 800 22px/1 var(--font-mono);
+  color: var(--ink);
+  letter-spacing: -0.04em;
+}
+.story-page .mini-card__line {
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.story-page .mini-card__line--short { width: 62%; }
+.story-page .mini-card__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan-glow);
+  margin-top: 0.2rem;
+}
+.story-page .mini-card--b .mini-card__dot { background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
+
+/* ---------- four pillars grid (What We Explore chapter) ---------- */
+.story-page .pillars-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  width: min(1120px, 100%);
+  margin: 2.4rem auto 0;
+}
+.story-page .pillar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.2rem 1.1rem 1.3rem;
+  border-radius: 16px;
+  background: rgba(24, 24, 30, 0.72);
+  border: 1px solid var(--line-strong);
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform var(--dur-fast) ease, border-color var(--dur-fast) ease,
+              background var(--dur-fast) ease;
+}
+.story-page .pillar-card:hover,
+.story-page .pillar-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(0, 229, 160, 0.5);
+  background: rgba(28, 30, 34, 0.9);
+  outline: none;
+}
+.story-page .pillar-card__num {
+  font: 800 13px/1 var(--font-mono);
+  letter-spacing: 0.2em;
+  color: var(--cyan);
+}
+.story-page .pillar-card__title {
+  font: 800 clamp(16px, 1.5vw, 19px)/1.15 var(--font-display);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.story-page .pillar-card__desc {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.story-page .pillar-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  font: 700 10px/1.2 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.story-page .pillar-card__more svg { width: 12px; height: 12px; }
+
+/* ---------- join pathways (Join the Studio chapter) ---------- */
+.story-page .join-panel {
+  position: relative;
+  z-index: 2;
+  width: min(760px, 100%);
+  margin: 2.2rem auto 0;
+}
+.story-page .pathway-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.story-page .pathway {
+  display: grid;
+  grid-template-columns: minmax(9rem, auto) auto 1fr;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 12px;
+  background: rgba(24, 24, 30, 0.7);
+  border: 1px solid var(--line-strong);
+}
+.story-page .pathway__name {
+  font: 750 14px/1.2 var(--font-body);
+  color: var(--ink);
+}
+.story-page .pathway__status {
+  justify-self: start;
+  font: 700 9.5px/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.32rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.story-page .pathway__status--open {
+  color: var(--cyan);
+  border-color: rgba(0, 229, 160, 0.45);
+}
+.story-page .pathway__status--planned {
+  color: var(--accent);
+  border-color: rgba(255, 77, 45, 0.45);
+}
+.story-page .pathway__desc {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.story-page .join-note {
+  margin: 1rem 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+/* ---------- marker dock (the only fixed chrome on the story) ---------- */
 .story-page .marker-track {
   position: fixed;
   left: 50%;
@@ -376,18 +625,15 @@ html.js-fade .story-page .reveal.enter {
   transform: translateX(-50%);
   z-index: 45;
   display: flex;
-  justify-content: center;
   align-items: center;
   gap: 0.15rem;
   padding: 0.3rem 0.55rem;
   border-radius: 999px;
-  background: rgba(18, 18, 21, 0.66);
+  background: rgba(18, 18, 21, 0.68);
   border: 1px solid var(--line);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  flex-wrap: nowrap;
 }
-/* 32px hit area around a 9px visual dot: comfortable on touch. */
 .story-page .marker {
   position: relative;
   width: 32px;
@@ -409,15 +655,91 @@ html.js-fade .story-page .reveal.enter {
   background: rgba(255, 255, 255, 0.22);
   border: 1px solid var(--line);
   transform: translate(-50%, -50%);
-  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) ease;
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease;
 }
-.story-page .marker:hover::before { background: rgba(255, 255, 255, 0.38); transform: translate(-50%, -50%) scale(1.2); }
-.story-page .marker.active::before { background: var(--cyan); border-color: var(--cyan); transform: translate(-50%, -50%) scale(1.25); box-shadow: 0 0 12px var(--cyan-glow); }
+.story-page .marker:hover::before { background: rgba(255, 255, 255, 0.4); }
+.story-page .marker.active::before {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan-glow);
+}
 .story-page .marker:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
-/* ---------- inner-page spine (back to story + continue) ----------
-   Global (NOT scoped to .story-page): inner pages do not carry that class,
-   and this bar is their only navigation since the top bar is gone. */
+/* ---------- closing credit ---------- */
+.story-credit {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.2rem;
+  padding: 2rem 1.4rem calc(4.6rem + env(safe-area-inset-bottom));
+  background: var(--bg-1);
+  border-top: 1px solid var(--line-soft);
+}
+.story-credit .quiet { margin: 0; }
+.story-credit a {
+  color: var(--ink-soft);
+  font: 600 11px/1.2 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.story-credit a:hover { color: var(--accent); }
+
+/* ============================================================
+   Shared story chrome (inner pages too)
+   ============================================================ */
+
+/* ---------- fixed back-to-story fox (top-left) ---------- */
+.back-fox {
+  position: fixed;
+  top: calc(0.9rem + env(safe-area-inset-top));
+  left: 1rem;
+  z-index: 55;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  height: 46px;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  background: rgba(18, 18, 21, 0.74);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  text-decoration: none;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease,
+              transform var(--dur-fast) ease;
+}
+.back-fox:hover,
+.back-fox:focus-visible {
+  background: rgba(28, 28, 34, 0.9);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+  outline: none;
+}
+.back-fox svg {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  overflow: visible;
+}
+.back-fox__label {
+  font: 600 10px/1.2 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition: max-width 0.3s ease, opacity 0.2s ease;
+}
+.back-fox:hover .back-fox__label,
+.back-fox:focus-visible .back-fox__label { max-width: 12rem; opacity: 1; }
+
+/* ---------- fixed story spine (inner pages) ---------- */
 .story-foot {
   position: fixed;
   bottom: 0;
@@ -429,9 +751,9 @@ html.js-fade .story-page .reveal.enter {
   align-items: center;
   gap: 0.75rem;
   padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
-  background: linear-gradient(to top, rgba(18, 18, 21, 0.94), rgba(18, 18, 21, 0.74) 62%, transparent);
+  background: linear-gradient(to top, rgba(18, 18, 21, 0.95), rgba(18, 18, 21, 0.75) 62%, transparent);
   color: var(--ink-soft);
-  font: 600 12px/1.2 "Public Sans", "Inter", sans-serif;
+  font: 600 12px/1.2 var(--font-body);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
@@ -444,95 +766,112 @@ html.js-fade .story-page .reveal.enter {
   border-radius: 8px;
   color: var(--ink);
   text-decoration: none;
-  background: rgba(28, 28, 34, 0.55);
+  background: rgba(28, 28, 34, 0.6);
   border: 1px solid var(--line-strong);
   transition: background var(--dur-fast) ease, color var(--dur-fast) ease,
               border-color var(--dur-fast) ease, transform var(--dur-fast) ease;
 }
 .story-foot__link span,
-.story-foot__next span { text-transform: uppercase; letter-spacing: 0.14em; font-size: 11px; }
+.story-foot__next span {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 10px;
+}
 .story-foot__link:hover,
 .story-foot__next:hover {
-  background: rgba(28, 28, 34, 0.8);
+  background: rgba(28, 28, 34, 0.9);
   color: var(--ink);
   border-color: rgba(255, 255, 255, 0.3);
   transform: translateY(-1px);
 }
-.story-foot__next { justify-content: flex-end; color: var(--cyan); border-color: rgba(0, 229, 160, 0.35); }
+.story-foot__next { color: var(--cyan); border-color: rgba(0, 229, 160, 0.35); }
 .story-foot__next:hover { background: rgba(0, 229, 160, 0.14); border-color: rgba(0, 229, 160, 0.6); }
 .story-foot__fox { flex: 0 0 auto; width: 22px; height: 22px; }
 .story-foot__next svg { width: 16px; height: 16px; flex: 0 0 auto; }
 
-/* leave room for the fixed spine */
+/* clearance for the fixed spine + credit */
 body.has-story-foot main#main { padding-bottom: 96px; }
-
-/* On the story page the fixed marker dock is the persistent nav: keep it
-   clear of the footer links when the story ends. Inner pages get the same
-   treatment for the fixed story spine. */
-body:has(.story-page) .footer,
 body.has-story-foot .footer { padding-bottom: calc(1.5rem + 62px); }
 
-/* ---------- skip link ---------- */
-.story-page .skip-link {
-  position: absolute;
-  top: -3rem;
-  left: 1rem;
-  background: var(--accent);
-  color: #0E0A06;
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  z-index: 100;
-  transition: top var(--dur-fast) ease;
-}
-.story-page .skip-link:focus { top: 1rem; }
+/* ---------- page transitions (Anime.js drives the fade) ---------- */
+html.page-leaving body { opacity: 0; }
 
-/* ---------- reduced motion ---------- */
+/* ============================================================
+   Reduced motion
+   ============================================================ */
 @media (prefers-reduced-motion: reduce) {
   .story-page { scroll-behavior: auto; }
-  .story-page .reveal,
-  .story-page .scene::after { animation: none !important; transition: none !important; }
-  html.js-fade .story-page .reveal { opacity: 1; transform: none; }
-  .story-page .fox--sleeping .fx-pupil,
-  .story-page .fox--awake .fx-pupil { opacity: 1 !important; }
+  .story-page .scene,
+  .story-page .scene::after,
+  .story-page .fox-stage,
+  .story-page .chapter-visual { transition: none !important; animation: none !important; }
+  .story-page .zzz { display: none; }
+  .story-page .scroll-hint span { animation: none; }
+  .story-page .fox--sleeping .fx-head,
   .story-page .fox--sleeping .fx-ear,
-  .story-page .fox--awake .fx-ear { transform: none !important; }
-  .story-page .fox-stage.is-sleeping::after { display: none; }
-  /* No pinned scrub with reduced motion: the hero reads as one static frame. */
-  .story-page .chapter--hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4vh 1.2rem calc(5.5rem + env(safe-area-inset-bottom)); }
+  .story-page .fox--sleeping .fx-tail { transform: none; }
+  /* No pinned scrub: the hero reads as one static frame. */
+  .story-page .chapter--hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 5rem 1.4rem 5rem;
+  }
   .story-page .hero-pin { position: static; min-height: 0; padding: 0; }
-  /* the spine must stay visible: it is the only navigation on inner pages */
   .story-foot { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
-/* ---------- responsive ---------- */
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 900px) {
+  .story-page .chapter-inner {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+    text-align: center;
+  }
+  .story-page .chapter:nth-of-type(even) .chapter-art,
+  .story-page .chapter:nth-of-type(even) .chapter-copy { order: initial; }
+  .story-page .chapter-art { min-height: clamp(200px, 30vh, 300px); }
+  .story-page .chapter-copy { display: flex; flex-direction: column; align-items: center; }
+  .story-page .eyebrow { justify-content: center; }
+  .story-page .pitch { max-width: 52ch; }
+  .story-page .lede { max-width: 40ch; }
+  .story-page .chapter-actions { justify-content: center; }
+  .story-page .chapter { padding: 4.5rem 1.2rem 6rem; }
+}
+
 @media (max-width: 640px) {
-  .story-page .chapter:not(.chapter--hero) { min-height: 100svh; padding: 3vh 5vw calc(6rem + env(safe-area-inset-bottom)); }
-  .story-page .chapter--hero { min-height: 170svh; padding: 0; }
-  .story-page .hero-pin { min-height: 100svh; padding: 3vh 5vw calc(6rem + env(safe-area-inset-bottom)); }
-  .story-page .chapter-head { padding: 1rem 0.5rem 0.6rem; }
-  .story-page .chapter-head h1,
-  .story-page .chapter-head .chapter-title { font-size: clamp(34px, 11vw, 56px); }
-  .story-page .fox-stage svg { height: clamp(170px, 30vh, 300px); }
-  .story-page .chapter--hero .fox-stage svg { height: clamp(190px, 34vh, 330px); }
-  .story-page .chapter-nav { justify-content: center; gap: 0.6rem; }
+  .story-page .chapter { min-height: 100svh; }
+  .story-page .chapter--hero { min-height: 170svh; }
+  .story-page .hero-pin { min-height: 100svh; padding: 3.5rem 1.1rem 4.5rem; }
+  .story-page .chapter-inner--hero .chapter-title { font-size: clamp(36px, 12vw, 54px); }
+  .story-page .chapter-title { font-size: clamp(30px, 9vw, 44px); }
+  .story-page .fox-stage svg { height: clamp(150px, 22vh, 210px); }
+  .story-page .chapter-inner--hero .fox-stage svg { height: clamp(170px, 26vh, 240px); }
+  .story-page .chapter-inner--hero .pitch { font-size: 15px; }
+  .story-page .chapter-art { min-height: 190px; }
   .story-page .lead-btn { width: 100%; justify-content: center; }
+  .story-page .chapter-actions { flex-direction: column; align-items: stretch; gap: 0.8rem; }
+  .story-page .chapter-nav { justify-content: center; }
+  .story-page .hero-orbit { width: 92vw; }
   .story-page .marker-track { padding: 0.2rem 0.4rem; }
+  .story-page .marker { width: 30px; height: 30px; }
+  .back-fox { top: calc(0.6rem + env(safe-area-inset-top)); left: 0.7rem; height: 44px; padding: 0 0.6rem; }
+  .back-fox__label { display: none; }
   .story-foot { padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom)); }
   .story-foot__link,
   .story-foot__next { padding: 0.4rem 0.7rem; }
   .story-foot__link span,
-  .story-foot__next span { font-size: 10px; letter-spacing: 0.1em; }
+  .story-foot__next span { font-size: 9.5px; letter-spacing: 0.1em; }
   .story-foot__fox { width: 18px; height: 18px; }
   body.has-story-foot main#main { padding-bottom: 84px; }
+  .story-page .pillars-grid { grid-template-columns: 1fr; gap: 0.7rem; margin-top: 1.6rem; }
+  .story-page .pathway { grid-template-columns: 1fr; gap: 0.4rem; }
+  .story-page .pathway__status { grid-row: 1; }
+  .story-page .join-note { font-size: 12px; }
 }
 
-/* ---------- scene hover + page transitions (global) ---------- */
-.story-page .scene::after { transition: opacity 0.7s ease; }
-.story-page .chapter:hover .scene::after { opacity: 0.46; }
-
-/* Enter: build.py adds html.js-fade + html.page-ready.
-   Exit: transitions.js adds html.page-leaving just before navigating. */
-html.page-leaving body { opacity: 0 !important; transition: opacity 0.22s ease !important; }
-@media (prefers-reduced-motion: reduce) {
-  html.page-leaving body { transition: none !important; }
+@media (min-width: 641px) and (max-width: 900px) {
+  .story-page .pillars-grid { grid-template-columns: repeat(2, 1fr); }
 }

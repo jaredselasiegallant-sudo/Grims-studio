@@ -239,39 +239,9 @@ def fox_svg(variant: str = "corner") -> str:
     </svg>"""
 
 
-NAV_ITEMS = [
-    ("index.html", "Home"),
-    ("applications.html", "Applications"),
-    ("studio.html", "Studio"),
-    ("about.html", "About"),
-]
-
-
-def site_header(company: str, tagline: str, email: str, active: str) -> str:
-    links = []
-    for href, label in NAV_ITEMS:
-        is_active = href == active
-        attr = ' class="active" aria-current="page"' if is_active else ""
-        links.append(f'<a href="./{href}"{attr}>{label}</a>')
-    contact_active = ' class="nav-cta active" aria-current="page"' if active == "contact" else ' class="nav-cta"'
-    links.append(f'<a href="./about.html#contact"{contact_active}>Contact</a>')
-    return f"""<header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="./index.html" aria-label="{html.escape(company)} home">
-        <img class="wordmark-logo" src="./grims-mark.svg" alt="" width="34" height="34" />
-        <span>{html.escape(company)}<small>{html.escape(tagline) if tagline else "Portfolio"}</small></span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">
-        <span aria-hidden="true">☰</span>
-      </button>
-      <nav class="site-nav" id="primary-nav" aria-label="Primary">
-        {''.join(links)}
-      </nav>
-    </div>
-  </header>"""
-
-
 def site_footer(company: str, email: str, socials: dict) -> str:
+    """Inner-page footer. Not navigation chrome: the story spine + the fixed
+    back-to-story fox do the navigating. This is just the quiet sign-off."""
     footer_links = []
     if email:
         footer_links.append(f'<a href="mailto:{html.escape(email)}">Email</a>')
@@ -283,14 +253,71 @@ def site_footer(company: str, email: str, socials: dict) -> str:
     <div class="wrap footer-inner">
       <img class="footer-logo" src="./grims-logo-horizontal.svg" alt="{html.escape(company)}" height="30" />
       <nav aria-label="Footer">
-        <a href="./index.html">Home</a>
-        <a href="./applications.html">Applications</a>
+        <a href="./index.html">The story</a>
+        <a href="./applications.html">Work</a>
         <a href="./about.html">About</a>
+        <a href="./studio.html">Studio</a>
         {''.join(footer_links)}
       </nav>
       <span class="quiet" style="margin-left:auto">© 2026 {html.escape(company)} · Static site</span>
     </div>
   </footer>"""
+
+
+def story_credit(company: str, email: str) -> str:
+    """Closing credit for the home page. Deliberately tiny: the last chapter is
+    the ending, this is just the signature under the story."""
+    mail = f'<a href="mailto:{html.escape(email)}">Email</a>' if email else ""
+    return f"""<footer class="story-credit">
+    <img class="footer-logo" src="./grims-logo-horizontal.svg" alt="{html.escape(company)}" height="26" />
+    <span class="quiet">© 2026 {html.escape(company)}</span>
+    {mail}
+  </footer>"""
+
+
+def back_to_story(href: str = "./index.html#q1-quiet") -> str:
+    """Fixed top-left fox icon: the always-available way home on inner pages."""
+    return f"""
+  <a class="back-fox" href="{html.escape(href)}" aria-label="Back to the story">
+    {fox_small()}
+    <span class="back-fox__label">Back to the story</span>
+  </a>"""
+
+
+def page_bg() -> str:
+    """Ambient page background: three drifting orbs behind the content.
+    Animated on scroll and by the cursor in pages.js."""
+    return """
+  <div class="page-bg" aria-hidden="true">
+    <div class="page-bg__grid"></div>
+    <span class="page-bg__orb orb--a"></span>
+    <span class="page-bg__orb orb--b"></span>
+    <span class="page-bg__orb orb--c"></span>
+  </div>"""
+
+
+def page_hero(eyebrow: str, title: str, lede: str, chapter: str) -> str:
+    """Inner-page opening: its own h1, one-line summary, and a way back.
+
+    chapter is the home anchor the page belongs to (e.g. q2-us), used by the
+    back link so visitors land on the exact chapter they left from.
+    """
+    return f"""
+    <section class="page-hero" aria-label="{html.escape(title)}">
+      <div class="page-hero__glow" aria-hidden="true"></div>
+      <div class="wrap page-hero__inner">
+        <p class="eyebrow">{html.escape(eyebrow)}</p>
+        <h1 class="page-hero__title">{html.escape(title)}</h1>
+        <p class="page-hero__lede">{html.escape(lede)}</p>
+        <p class="page-hero__actions">
+          <a class="btn btn-ghost" href="./index.html#{html.escape(chapter)}">← Back to the story</a>
+        </p>
+      </div>
+      <div class="page-hero__fox fox-stage">{fox_svg("corner")}</div>
+      <svg class="page-hero__line" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+        <path data-draw d="M0 30 C 300 30 420 8 600 8 C 780 8 900 30 1200 30" />
+      </svg>
+    </section>"""
 
 
 def fox_small() -> str:
@@ -332,43 +359,38 @@ def story_chapter_foot(*, next_href: str, next_label: str = "") -> str:
 
 
 def base_page(*, title: str, description: str, company: str, tagline: str,
-              email: str, socials: dict, active: str, body: str,
-              canonical: str, scripts: bool = True, foot: str = "",
-              page_fade: bool = False, header: bool = True) -> str:
-    # scripts: True -> the default trio (anime, app.js, fox.js);
-    #          list/tuple -> only those scripts (used by the story page).
-    # foot: inner-page spine rendered inside <main> after {body}.
-    # page_fade: inject a one-line body-fade so hard navs read as one world
-    #            shifting. header=False on the story page (no top nav).
-    scripts_html = ""
-    if isinstance(scripts, (list, tuple)):
-        script_tags = "".join(
-            '  <script src="{0}" defer></script>\n'.format(
-                html.escape(s if str(s).startswith("./") else "./" + str(s))
-            )
-            for s in scripts
+              email: str, socials: dict, body: str,
+              canonical: str, scripts: list, foot: str = "",
+              footer: str = "", bg: bool = False, page_fade: bool = False,
+              body_class: str = "") -> str:
+    """One page shell. There is no top navigation anywhere.
+
+    scripts    : ES modules to load, in order (transitions first).
+    foot       : fixed story spine (inner pages only).
+    footer     : footer markup; defaults to the inner-page footer.
+    bg         : ambient animated page background (inner pages only).
+    page_fade  : JS-gated body fade so hard navigations feel continuous.
+    """
+    script_tags = "".join(
+        '  <script type="module" src="{0}"></script>\n'.format(
+            html.escape(s if str(s).startswith("./") else "./" + str(s))
         )
-        scripts_html = script_tags
-    elif scripts:
-        script_tags = (
-            '  <script src="./anime.umd.min.js" defer></script>\n'
-            '  <script src="./app.js" defer></script>\n'
-            '  <script src="./fox.js" defer></script>'
-        )
-        scripts_html = script_tags
+        for s in scripts
+    )
     head_extra = ""
     if page_fade:
-        # JS-only fade: the class is added by this inline script, so a visitor
-        # without JS always sees a fully visible page. The 1.6 s timer is a
-        # failsafe if transitions.js never runs.
+        # The class is added by this inline script, so a visitor without JS
+        # always sees a fully visible page. The 1.6 s timer is a failsafe if
+        # transitions.js never runs (network hiccup, old browser).
         head_extra = (
             '  <style>html.js-fade body{opacity:0}'
-            'html.js-fade.page-ready body{opacity:1;transition:opacity .34s ease}</style>\n'
+            'html.js-fade.page-ready body{opacity:1;transition:opacity .4s ease}</style>\n'
             "  <script>document.documentElement.classList.add('js-fade');"
             "setTimeout(function(){document.documentElement.classList.add('page-ready')},1600);</script>\n"
         )
-    header_html = site_header(company, tagline, email, active) if header else ""
-    body_class = "has-story-foot" if foot else ""
+    footer_html = footer if footer else site_footer(company, email, socials)
+    if foot:
+        body_class = (body_class + " has-story-foot").strip()
     body_attr = f' class="{body_class}"' if body_class else ""
     return f"""<!doctype html>
 <html lang="en">
@@ -381,21 +403,21 @@ def base_page(*, title: str, description: str, company: str, tagline: str,
   <meta property="og:description" content="{html.escape(description)}" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="./og-preview.png" />
-{head_extra}  <link rel="stylesheet" href="./style.css" />
+{head_extra}  <link rel="modulepreload" href="./anime.esm.min.js" />
+  <link rel="stylesheet" href="./style.css" />
   <link rel="stylesheet" href="./story.css" />
   <link rel="icon" href="./grims-mark.svg" type="image/svg+xml" />
   <link rel="canonical" href="{html.escape(canonical)}" />
 </head>
 <body{body_attr}>
   <a class="skip-link" href="#main">Skip to content</a>
-{header_html}
+{bg}{back_to_story() if foot else ""}
   <main id="main">
 {body}
   </main>
 {foot}
-{site_footer(company, email, socials)}
-{scripts_html}
-</body>
+{footer_html}
+{script_tags}</body>
 </html>"""
 
 
@@ -710,107 +732,339 @@ def app_detail_body(p: dict, siblings: list) -> str:
 # Pages
 # --------------------------------------------------------------------------
 
+def chapter_visual(kind: str) -> str:
+    """One bespoke animated ornament per chapter.
+
+    team   : drawable orbits + a path that morphs between two blobs
+    work   : a staggered stack of mini app cards
+    studio : a blueprint of the bench, line-drawn
+    note   : a dashed track the paper plane travels along (motion path)
+    """
+    if kind == "pillars":
+        return """
+      <svg class="visual-svg visual-svg--pillars" viewBox="0 0 420 340" aria-hidden="true" focusable="false">
+        <circle class="v-line v-line--faint" data-draw cx="210" cy="170" r="132" />
+        <path class="v-line" data-draw d="M210 38 V302 M78 170 H342" />
+        <g class="v-node">
+          <circle cx="210" cy="74" r="26" />
+          <path d="M198 74 h24 M210 62 v24" />
+        </g>
+        <g class="v-node v-node--alt">
+          <circle cx="306" cy="170" r="26" />
+          <path d="M294 170 h24 M306 158 v24" />
+        </g>
+        <g class="v-node">
+          <circle cx="210" cy="266" r="26" />
+          <path d="M198 266 h24 M210 254 v24" />
+        </g>
+        <g class="v-node v-node--alt">
+          <circle cx="114" cy="170" r="26" />
+          <path d="M102 170 h24 M114 158 v24" />
+        </g>
+        <circle class="v-dot" cx="210" cy="170" r="5" />
+      </svg>"""
+    if kind == "join":
+        return """
+      <svg class="visual-svg visual-svg--join" viewBox="0 0 420 340" aria-hidden="true" focusable="false">
+        <path class="v-line v-line--faint" data-draw d="M40 250 C 120 250 120 110 210 110 C 300 110 300 250 380 250" />
+        <g class="v-node">
+          <circle cx="110" cy="220" r="22" />
+          <circle cx="110" cy="213" r="7" />
+          <path d="M94 238 q16 -14 32 0" />
+        </g>
+        <g class="v-node v-node--alt">
+          <circle cx="310" cy="220" r="22" />
+          <circle cx="310" cy="213" r="7" />
+          <path d="M294 238 q16 -14 32 0" />
+        </g>
+        <g class="v-node">
+          <circle cx="210" cy="120" r="30" />
+          <circle cx="210" cy="111" r="10" />
+          <path d="M188 146 q22 -18 44 0" />
+        </g>
+        <path class="v-line" data-draw d="M132 214 C 168 190 180 150 196 138" />
+        <path class="v-line" data-draw d="M288 214 C 252 190 240 150 224 138" />
+      </svg>"""
+    if kind == "team":
+        return """
+      <svg class="visual-svg visual-svg--team" viewBox="0 0 420 340" aria-hidden="true" focusable="false">
+        <circle class="v-line" data-draw cx="210" cy="170" r="132" />
+        <circle class="v-line v-line--faint" data-draw cx="210" cy="170" r="96" />
+        <path class="v-blob" id="blob-a-team" data-morph
+              d="M210 62 C 292 62 340 112 340 170 C 340 236 288 278 210 278 C 132 278 80 236 80 170 C 80 112 128 62 210 62 Z" />
+        <path class="v-ghost" id="blob-b-team"
+              d="M210 46 C 300 70 352 118 330 190 C 310 254 240 292 168 268 C 96 244 62 176 92 118 C 118 68 150 32 210 46 Z" />
+        <g class="v-node">
+          <circle cx="150" cy="152" r="27" />
+          <circle cx="150" cy="143" r="9" />
+          <path d="M127 181 q23 -20 46 0" />
+        </g>
+        <g class="v-node v-node--alt">
+          <circle cx="272" cy="190" r="21" />
+          <circle cx="272" cy="183" r="7" />
+          <path d="M254 211 q18 -15 36 0" />
+        </g>
+        <path class="v-line" data-draw d="M152 182 C 192 208 232 212 270 200" />
+      </svg>"""
+    if kind == "work":
+        return """
+      <div class="visual-board" aria-hidden="true">
+        <article class="mini-card mini-card--a">
+          <span class="mini-card__bar"></span>
+          <span class="mini-card__mono">GS</span>
+          <span class="mini-card__line"></span>
+          <span class="mini-card__line mini-card__line--short"></span>
+          <span class="mini-card__dot"></span>
+        </article>
+        <article class="mini-card mini-card--b">
+          <span class="mini-card__bar"></span>
+          <span class="mini-card__mono">DM</span>
+          <span class="mini-card__line"></span>
+          <span class="mini-card__line mini-card__line--short"></span>
+          <span class="mini-card__dot"></span>
+        </article>
+        <article class="mini-card mini-card--c">
+          <span class="mini-card__bar"></span>
+          <span class="mini-card__mono">LX</span>
+          <span class="mini-card__line"></span>
+          <span class="mini-card__line mini-card__line--short"></span>
+          <span class="mini-card__dot"></span>
+        </article>
+      </div>"""
+    if kind == "studio":
+        return """
+      <svg class="visual-svg visual-svg--studio" viewBox="0 0 420 340" aria-hidden="true" focusable="false">
+        <path class="v-line" data-draw d="M70 262 H350 M70 262 V122 H350 V262" />
+        <path class="v-line" data-draw d="M108 262 V208 H190 V262" />
+        <path class="v-line" data-draw d="M246 152 h74 v58 h-74 z" />
+        <circle class="v-line" data-draw cx="283" cy="181" r="18" />
+        <path class="v-line v-line--faint" data-draw d="M54 90 H366 M54 300 H366" />
+        <g class="v-cross">
+          <path d="M36 170 H100 M320 170 H384" />
+          <circle cx="210" cy="170" r="88" stroke-dasharray="2 9" />
+        </g>
+        <circle class="v-dot" cx="350" cy="122" r="4" />
+        <circle class="v-dot" cx="70" cy="262" r="4" />
+      </svg>"""
+    return """
+      <svg class="visual-svg visual-svg--note" viewBox="0 0 420 340" aria-hidden="true" focusable="false">
+        <path class="v-line v-line--faint" data-draw
+              d="M28 286 C 120 286 118 120 214 118 C 314 116 296 236 392 154" />
+        <path id="end-track"
+              d="M28 286 C 120 286 118 120 214 118 C 314 116 296 236 392 154"
+              fill="none" stroke="none" />
+        <g class="plane">
+          <path d="M0 0 L-58 19 L-19 31 L-8 60 L7 27 L46 21 Z" />
+          <path class="plane__fold" d="M-19 31 L46 21" />
+        </g>
+        <circle class="v-dot" cx="28" cy="286" r="4" />
+      </svg>"""
+
+
 def home_page(ctx: dict) -> str:  # noqa: C901
-    """Scroll-driven storytelling homepage. The fox is the silent narrator."""
+    """Scroll-driven storytelling homepage. Kit the fox is the silent narrator.
+
+    Edit the chapters list to change the story. Every entry is one full-screen
+    scene; `href` is the page that chapter opens.
+    """
     email = ctx["email"]
     chapters = [
-        ("q1-quiet", "The Beginning", "The Quiet World",
-         "A calm world waiting. For now, the quiet is the whole story.",
-         "Then one small breath, and everything changes.",
-         "Begin >", "#q2-us", "q2-us", "What We Make"),
-        ("q2-us", "The Beginning of Us", "Who We Are",
-         "Medical science meets engineering.",
-         "Offline-first tools that put you back in control.",
-         "Meet the team >", "./about.html", "q3-make", "What We Make"),
-        ("q3-make", "The Work", "What We Make",
-         "Apps built to last, on purpose.",
-         "Offline-first apps, games, and design work for real lives.",
-         "See our work >", "./applications.html", "q4-studio", "The Studio"),
-        ("q4-studio", "The Space", "The Studio",
-         "Where biomedical science meets clean code.",
-         "Lead development, design, and the craft between a diagnosis and a cure.",
-         "Visit the studio >", "./studio.html", "q5-end", "The Note"),
-        ("q5-end", "The Note", "The Story Continues",
-         "The ending that keeps going.",
-         "Diagnosis. Cure. Something built to last. Follow up.",
-         "Follow up >", "mailto:" + html.escape(email), None, None),
+        {
+            "id": "q1-quiet", "act": "quiet", "chapter": "Prologue",
+            "eyebrow": "The Quiet World",
+            "heading": "Where disciplines collide.",
+            "pitch": "GRIMS is a multidisciplinary creative technology studio — developers, designers, researchers and emerging talent, exploring the space where software, design and science meet.",
+            "lede": "Where ideas become reality.",
+            "cta": "Explore the studio", "href": "#q2-us",
+            "next": ("Who we are", "#q2-us"), "visual": None,
+        },
+        {
+            "id": "q2-us", "act": "us", "chapter": "Chapter One",
+            "eyebrow": "Who We Are", "heading": "Science, meet craft.",
+            "pitch": "We bring different disciplines under one roof and build meaningful digital experiences. Great ideas can come from anywhere — and different skills become more powerful together.",
+            "lede": "Curiosity before convention.",
+            "cta": "What we explore", "href": "#q3-pillars",
+            "next": ("What we explore", "#q3-pillars"), "visual": "team",
+        },
+        {
+            "id": "q3-pillars", "act": "pillars", "chapter": "Chapter Two",
+            "eyebrow": "What We Explore", "heading": "Four ways in.",
+            "pitch": "Engineering & development. Creative & design. Research & innovation. Emerging talent. Four pillars, one studio — each a door into the same work.",
+            "lede": "Different disciplines. Shared curiosity.",
+            "cta": "See the work", "href": "#q4-make",
+            "next": ("Selected work", "#q4-make"), "visual": "pillars",
+        },
+        {
+            "id": "q4-make", "act": "make", "chapter": "Chapter Three",
+            "eyebrow": "Selected Works", "heading": "Made to be used.",
+            "pitch": "Offline-first apps, games, and design work — real projects, honestly labeled by status. No accounts, no noise. Just things that work when you do.",
+            "lede": "Honest software, honestly labeled.",
+            "cta": "See all work", "href": "./applications.html",
+            "next": ("Inside the studio", "#q5-studio"), "visual": "work",
+        },
+        {
+            "id": "q5-studio", "act": "studio", "chapter": "Chapter Four",
+            "eyebrow": "Inside GRIMS", "heading": "Where it gets built.",
+            "pitch": "A small, founder-led studio: a lab bench on one side, a code editor on the other. The craft lives in the space between them.",
+            "lede": "Research. Development. Design.",
+            "cta": "Step inside", "href": "./studio.html",
+            "next": ("Join the studio", "#q6-join"), "visual": "studio",
+        },
+        {
+            "id": "q6-join", "act": "join", "chapter": "Chapter Five",
+            "eyebrow": "Join the Studio", "heading": "You have to be curious enough to begin.",
+            "pitch": "You don't have to be an expert to start. We welcome students and early-career creatives who want to learn, contribute and build — through mentorship, project collaboration and, when available, internships.",
+            "lede": "No forms. Just a direct line.",
+            "cta": "Write to us", "href": "mailto:" + email,
+            "next": ("The story continues", "#q7-end"), "visual": "join",
+        },
+        {
+            "id": "q7-end", "act": "end", "chapter": "The Note",
+            "eyebrow": "The Story Continues", "heading": "The story keeps going.",
+            "pitch": "Diagnosis. Cure. Something built to last. If that sounds like your kind of problem — as a collaborator, a client, or a curious mind — write to us.",
+            "lede": "One studio. Many ways in.",
+            "cta": "Get in touch", "href": "mailto:" + email,
+            "next": None, "visual": "note",
+        },
     ]
 
-    def svg(path, stroke="#EDEAE2"):
+    def chevron(path: str) -> str:
         return (
             '<svg viewBox="0 0 24 24" aria-hidden="true">'
-            f'<path d="{path}" fill="none" stroke="{stroke}" '
+            f'<path d="{path}" fill="none" stroke="currentColor" '
             'stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
             "</svg>"
         )
 
-    def chapter(c, hero=False):
-        cid, eyebrow, heading, sub, pitch, cta_label, cta_href, next_id, next_label = c
-        fx = fox_svg(variant="hero")
-        act = {
-            "q1-quiet": "quiet", "q2-us": "us", "q3-make": "make",
-            "q4-studio": "studio", "q5-end": "end",
-        }.get(cid, "quiet")
-        # One h1 per page (the opening line); later chapters use h2 with the
-        # same visual weight.
-        if hero:
-            heading_html = f"<h1>{html.escape(heading)}</h1>"
-        else:
-            heading_html = f'<h2 class="chapter-title">{html.escape(heading)}</h2>'
-        parts = []
-        if cid != "q1-quiet":
-            parts.append(
-                '<a class="back" href="#q1-quiet">' + svg("M15 18l-6-6 6-6")
-                + "<span>Back to the quiet</span></a>"
-            )
-        if next_id:
-            parts.append(
-                '<a class="next" href="#' + html.escape(next_id) + '">'
-                + svg("M9 6l6 6-6 6")
-                + "<span>" + html.escape(next_label) + " →</span></a>"
-            )
+    pillars = [
+        ("01", "Engineering & Development",
+         "Software engineering, web and desktop apps, AI-enabled tools and experimental systems.",
+         "./applications.html"),
+        ("02", "Creative & Design",
+         "Visual identity, UI/UX, motion, illustration and interactive digital product design.",
+         "./applications.html"),
+        ("03", "Research & Innovation",
+         "Biomedical technology, scientific exploration, emerging tech and experimental prototyping.",
+         "./studio.html"),
+        ("04", "Emerging Talent",
+         "Mentorship, learning opportunities and collaborative projects for people developing their skills.",
+         "#q6-join"),
+    ]
+
+    def pillars_grid() -> str:
+        cards = "".join(
+            f"""
+          <a class="pillar-card" href="{html.escape(href)}">
+            <span class="pillar-card__num">{html.escape(num)}</span>
+            <h3 class="pillar-card__title">{html.escape(title)}</h3>
+            <p class="pillar-card__desc">{html.escape(desc)}</p>
+            <span class="pillar-card__more">Explore {chevron("M9 6l6 6-6 6")}</span>
+          </a>"""
+            for num, title, desc, href in pillars
+        )
+        return f"""
+      <div class="pillars-grid">
+        {cards}
+      </div>"""
+
+    join_pathways = [
+        ("Employment", "Closed", "Formal paid roles — advertised here only when open."),
+        ("Internships", "Planned", "Structured, supervised project experience — not yet running."),
+        ("Mentorship", "Open", "Guidance and feedback on your work, scope agreed up front."),
+        ("Project collaboration", "Open", "Contribute to a specific project; credit and expectations agreed first."),
+        ("Community", "Planned", "No formal programme yet — write to us to express interest."),
+    ]
+
+    def join_panel() -> str:
+        rows = "".join(
+            f"""
+          <li class="pathway">
+            <span class="pathway__name">{html.escape(name)}</span>
+            <span class="pathway__status pathway__status--{html.escape(status.lower())}">{html.escape(status)}</span>
+            <span class="pathway__desc">{html.escape(desc)}</span>
+          </li>"""
+            for name, status, desc in join_pathways
+        )
+        return f"""
+      <div class="join-panel">
+        <ul class="pathway-list">
+          {rows}
+        </ul>
+        <p class="join-note">No open roles are guaranteed. For anyone under 18, a parent or guardian must be involved, and we never request sensitive personal information by form — email us directly.</p>
+      </div>"""
+
+    def chapter(c: dict) -> str:
+        cid = c["id"]
+        hero = cid == "q1-quiet"
+        heading_tag = "h1" if hero else "h2"
+        art = ""
+        if not hero:
+            art = f"""
+          <div class="chapter-visual" data-visual="{c['visual']}">{chapter_visual(c['visual'])}</div>
+          <div class="fox-stage">{fox_svg("corner")}</div>"""
         nav = ""
-        # The hero's CTA ("Begin") already advances the story; a second
-        # chapter-nav there would duplicate it.
-        if parts and not hero:
-            nav = ('<div class="chapter-nav reveal" style="--i:2">'
-                   + "".join(parts) + "</div>")
-        cta = ('<a class="lead-btn reveal" style="--i:3" href="'
-               + html.escape(cta_href) + '">' + html.escape(cta_label) + "</a>")
+        if not hero:
+            prev_href = "#q1-quiet" if cid == "q2-us" else "#" + chapters[chapters.index(c) - 1]["id"]
+            nav_parts = [
+                f'<a class="back" href="{prev_href}">{chevron("M15 18l-6-6 6-6")}<span>Back</span></a>'
+            ]
+            if c["next"]:
+                next_label, next_href = c["next"]
+                nav_parts.append(
+                    f'<a class="next" href="{next_href}"><span>{html.escape(next_label)}</span>'
+                    + chevron("M9 6l6 6-6 6") + "</a>"
+                )
+            nav = '<div class="chapter-nav">' + "".join(nav_parts) + "</div>"
+
         inner = f"""
-        <div class="fox-stage">{fx}</div>
-        <header class="chapter-head reveal" style="--i:0">
-          <p class="eyebrow">{html.escape(eyebrow)}</p>
-          {heading_html}
-          <p class="pitch">{html.escape(sub)}</p>
-        </header>
-        <p class="lede reveal" style="--i:1"><strong>{html.escape(pitch)}</strong></p>
-        {nav}
-        {cta}"""
-        # The opening chapter is taller than the viewport and pins its content
-        # while the visitor scrolls, so the fox's wake + stretch actually plays
-        # on screen before the chapter releases.
+      <div class="chapter-inner{' chapter-inner--hero' if hero else ''}">
+        <div class="chapter-art">
+          {f'<div class="hero-orbit" aria-hidden="true"><svg viewBox="0 0 600 600"><circle class="v-line v-line--faint" data-draw cx="300" cy="300" r="236"/><circle class="v-line v-line--faint" data-draw cx="300" cy="300" r="170"/><path class="v-line v-line--faint" data-draw d="M56 300 H544 M300 56 V544"/><circle class="v-dot" cx="300" cy="56" r="3"/></svg></div>' if hero else ''}
+          {'' if hero else art}
+          <div class="fox-stage{' fox--sleeping' if hero else ''}">
+            {fox_svg("hero" if hero else "corner")}
+            {('<div class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></div>' if hero else '')}
+          </div>
+        </div>
+        <div class="chapter-copy">
+          <p class="eyebrow"><span class="eyebrow__num">{html.escape(c['chapter'])}</span> {html.escape(c['eyebrow'])}</p>
+          <{heading_tag} class="chapter-title">{html.escape(c['heading'])}</{heading_tag}>
+          <p class="pitch">{html.escape(c['pitch'])}</p>
+          <p class="lede">{html.escape(c['lede'])}</p>
+          <div class="chapter-actions">
+            <a class="lead-btn" href="{html.escape(c['href'])}">{html.escape(c['cta'])} {chevron("M9 6l6 6-6 6")}</a>
+            {nav}
+          </div>
+          {('<p class="scroll-hint" aria-hidden="true">Scroll to begin <span>↓</span></p>' if hero else '')}
+        </div>
+      </div>"""
+
         body = f'<div class="hero-pin">{inner}</div>' if hero else inner
+        if c["visual"] == "pillars":
+            body += pillars_grid()
+        elif c["visual"] == "join":
+            body += join_panel()
         return f"""
       <section class="chapter{' chapter--hero' if hero else ''}"
-               id="{cid}" data-chapter="{cid}" data-act="{act}">
+               id="{cid}" data-chapter="{cid}" data-act="{c['act']}">
         <div class="scene scene--far" data-parallax="0.06" aria-hidden="true"></div>
         <div class="scene scene--glow" data-parallax="0.14" data-glow aria-hidden="true"></div>
         <div class="scene scene--near" data-parallax="0.22" aria-hidden="true"></div>
         {body}
       </section>"""
 
-    acts = "".join(chapter(c, hero=(c[0] == "q1-quiet")) for c in chapters)
+    acts = "".join(chapter(c) for c in chapters)
     dots = "".join(
-        '<button class="marker" type="button" data-marker="{0}" aria-label="Go to {1}"></button>'.format(c[0], c[1])
+        '<button class="marker" type="button" data-marker="{0}" aria-label="Go to {1}"></button>'.format(
+            c["id"], html.escape(c["chapter"] + " — " + c["eyebrow"])
+        )
         for c in chapters
     )
     return f"""
     <div class="story-page">
       <div class="story-wrap">
-        <div class="scene" data-parallax="0.00" aria-hidden="true"></div>
         {acts}
-        <div class="marker-track">{dots}</div>
+        <div class="marker-track" role="group" aria-label="Story chapters">{dots}</div>
       </div>
     </div>
     """
@@ -833,11 +1087,16 @@ def applications_page(ctx: dict) -> str:
         )
     filters = chips
     grid = cards if cards else "<div class=\"prose\"><p>No applications listed yet.</p></div>"
-    return f"""<section class="block section-fox" aria-label="Applications">
+    return f"""{page_hero(
+        "Chapter Three · Selected Works",
+        "Made to be used.",
+        "Offline-first apps, games, and design work. No accounts, no noise — just things that work when you do.",
+        "q4-make",
+    )}
+    <section class="block section-fox" aria-label="Applications">
       <div class="wrap">
-        <div class="fox-corner">{fox_svg("corner")}</div>
         <div class="section-head">
-          <h2>Applications</h2>
+          <h2>The catalog</h2>
           <p>Every app, honestly labeled.</p>
           <span class="count-pill" id="result-count" aria-live="polite"></span>
         </div>
@@ -868,10 +1127,14 @@ def about_page(ctx: dict) -> str:
     story = md_to_html(ctx["sections"].get("about", ""))
     research = md_to_html(ctx["sections"].get("research", ""))
     design = md_to_html(ctx["sections"].get("design work", ctx["sections"].get("design", "")))
-    return f"""
+    return f"""{page_hero(
+        "Chapter One · Who We Are",
+        "Science, meet craft.",
+        f"{name} — {role}. A multidisciplinary creative technology studio across software, design and science.",
+        "q2-us",
+    )}
     <section class="block section-fox" aria-label="About">
       <div class="wrap">
-        <div class="fox-corner">{fox_svg('corner')}</div>
         <div class="section-head"><h2>About</h2><p>{html.escape(tagline)}</p></div>
         <div class="prose">
           <h3>{role}</h3>
@@ -907,10 +1170,14 @@ def studio_page(ctx: dict) -> str:
     leadership = md_to_html(sections.get("leadership", ""))
     skills = md_to_html(sections.get("skills", ""))
     design = md_to_html(sections.get("design work", sections.get("design", "")))
-    return f"""
+    return f"""{page_hero(
+        "Chapter Four · Inside GRIMS",
+        "Where it gets built.",
+        "A small, founder-led creative technology studio: a lab bench on one side, a code editor on the other.",
+        "q5-studio",
+    )}
     <section class="block section-fox" aria-label="Studio">
       <div class="wrap">
-        <div class="fox-corner">{fox_svg('corner')}</div>
         <div class="section-head">
           <h2>{html.escape(role)}</h2>
           <p>{html.escape(tagline)}</p>
@@ -918,6 +1185,7 @@ def studio_page(ctx: dict) -> str:
         <div class="prose">
           <h3>{name}</h3>
           <p class="quiet">{html.escape(location)}</p>
+          <p><strong>GRIMS is a multidisciplinary creative technology studio</strong> bringing together developers, designers, researchers and emerging talent to explore ideas and build meaningful digital experiences — across software, interactive experiences, digital design, scientific exploration and experimental research.</p>
           {story}
         </div>
       </div>
@@ -953,7 +1221,7 @@ def studio_page(ctx: dict) -> str:
 def not_found_page(ctx: dict) -> str:
     return f"""<section class="block" aria-label="Page not found">
       <div class="wrap">
-        <div class="section-head"><h2>Not found</h2><p>Diagnosis: missing page.</p></div>
+        <div class="section-head"><h1 class="page-title">Not found</h1><p>Diagnosis: missing page.</p></div>
         <div class="nf-stage">
           {fox_svg("dig")}
           <p><strong>Kit sniffed through every den — there's nothing at this address.</strong></p>
@@ -1005,32 +1273,33 @@ def build(out_dir: Path):
     }
 
     pages = [
-        # Home: the story. No top bar, no foot.
-        ("index.html", "Home", f"{company} — {tagline} {name}",
-         f"{company}: {tagline} Offline-first, privacy-conscious apps by {name}, {role}.",
-         "index.html", home_page(ctx), ["./transitions.js", "./story.js"], "",
-         True, False),
-        # Inner pages: a slim spine replaces the missing top bar.
-        ("applications.html", "Applications", f"Applications — {company}",
-         f"Browse all {company} applications: offline-first apps, games, and design work by {name}.",
-         "applications.html", applications_page(ctx), ["./app.js", "./transitions.js"],
-         story_chapter_foot(next_href="./studio.html", next_label="The Studio"),
-         True, False),
-        ("studio.html", "Studio", f"{company} — {tagline}",
-         f"{company}: {tagline} Offline-first, privacy-conscious apps by {name}, {role}.",
-         "studio.html", studio_page(ctx), ["./app.js", "./transitions.js"],
-         story_chapter_foot(next_href="./index.html#q5-end", next_label="The Note"),
-         True, False),
-        ("about.html", "About", f"About {name} — {company}",
-         f"About {name}, {role} based in {location}: biomedical research, leadership, skills, and contact.",
-         "about.html", about_page(ctx), ["./app.js", "./transitions.js"],
-         story_chapter_foot(next_href="./applications.html", next_label="What We Make"),
-         True, False),
-        ("404.html", "Not found", f"Page not found — {company}",
-         f"The requested {company} page could not be found.",
-         "", not_found_page(ctx), ["./app.js", "./transitions.js"],
-         story_chapter_foot(next_href="./index.html#q1-quiet", next_label="Continue"),
-         True, False),
+        # Home: the story. No top bar, no inner-page spine, its own credit.
+        dict(filename="index.html", title=f"{company} — {tagline} {name}".strip(),
+             description=f"{company} is a multidisciplinary creative technology studio exploring software, design, science and creative expression. {tagline}",
+             body=home_page(ctx), scripts=["./transitions.js", "./story.js"],
+             foot="", footer=story_credit(company, email), bg=False,
+             page_fade=True, body_class="story-body"),
+        # Inner pages: a fixed fox + story spine replace the missing top bar.
+        dict(filename="applications.html", title=f"Applications — {company}",
+             description=f"Browse all {company} applications: offline-first apps, games, and design work by {name}.",
+             body=applications_page(ctx), scripts=["./transitions.js", "./pages.js"],
+             foot=story_chapter_foot(next_href="./studio.html", next_label="The Studio"),
+             bg=True, page_fade=True),
+        dict(filename="studio.html", title=f"{company} — {tagline}".strip(),
+             description=f"{company}: {tagline} Offline-first, privacy-conscious apps by {name}, {role}.",
+             body=studio_page(ctx), scripts=["./transitions.js", "./pages.js"],
+             foot=story_chapter_foot(next_href="./index.html#q6-join", next_label="Join the studio"),
+             bg=True, page_fade=True),
+        dict(filename="about.html", title=f"About {name} — {company}",
+             description=f"About {name}, {role} based in {location}: biomedical research, leadership, skills, and contact.",
+             body=about_page(ctx), scripts=["./transitions.js", "./pages.js"],
+             foot=story_chapter_foot(next_href="./applications.html", next_label="The Work"),
+             bg=True, page_fade=True),
+        dict(filename="404.html", title=f"Page not found — {company}",
+             description=f"The requested {company} page could not be found.",
+             body=not_found_page(ctx), scripts=["./transitions.js", "./pages.js"],
+             foot=story_chapter_foot(next_href="./index.html#q1-quiet", next_label="The story"),
+             bg=True, page_fade=True),
     ]
 
     # One standalone detail/download page per app, data-driven.
@@ -1043,29 +1312,33 @@ def build(out_dir: Path):
                     and q.get("category", "").strip() == cat]
         desc = p.get("description", "") if is_real(p.get("description")) else ""
         pages.append(
-            (app_route(p), pname, f"{pname} — {company}",
-             f"{pname} ({p.get('status', 'status TBD')}) by {company}: {desc[:140]}",
-             "applications.html", app_detail_body(p, siblings), ["./transitions.js"],
-             story_chapter_foot(next_href="./studio.html", next_label="The Studio"),
-             True, False),
+            dict(filename=app_route(p), title=f"{pname} — {company}",
+                 description=f"{pname} ({p.get('status', 'status TBD')}) by {company}: {desc[:140]}",
+                 body=app_detail_body(p, siblings), scripts=["./transitions.js", "./pages.js"],
+                 foot=story_chapter_foot(next_href="./studio.html", next_label="The Studio"),
+                 bg=True, page_fade=True),
         )
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    for filename, _label, title, desc, active, body, scripts, foot, page_fade, header in pages:
-        page = base_page(
-            title=title, description=desc, company=company,
-            tagline=tagline, email=email, socials=socials,
-            active=active, body=body,
+    for page in pages:
+        filename = page.pop("filename")
+        markup = base_page(
+            company=company, tagline=tagline, email=email, socials=socials,
             canonical=f"{SITE_URL}/{filename}" if filename != "404.html" else SITE_URL,
-            scripts=scripts, foot=foot, page_fade=page_fade, header=header,
+            **page,
         )
-        (out_dir / filename).write_text(page, encoding="utf-8")
-    for asset in ("style.css", "app.js", "fox.js", "anime.umd.min.js",
-                  "story.css", "story.js", "transitions.js", "grims-mark.svg",
-                  "grims-logo-horizontal.svg", "og-preview.png", "googlee8fcbc5f56b1ecd1.html"):
+        (out_dir / filename).write_text(markup, encoding="utf-8")
+    # Assets that ship. Retired engines (app.js, fox.js, anime.umd) are not
+    # copied; remove stale copies from previous builds.
+    assets = ("style.css", "story.css", "story.js", "pages.js", "transitions.js",
+              "anime.esm.min.js", "grims-mark.svg", "grims-logo-horizontal.svg",
+              "og-preview.png", "googlee8fcbc5f56b1ecd1.html")
+    for asset in assets:
         src = ROOT / "assets" / asset
         if src.exists():
             shutil.copy(src, out_dir / asset)
+    for stale in ("app.js", "fox.js", "anime.umd.min.js"):
+        (out_dir / stale).unlink(missing_ok=True)
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
     shots_src = ROOT / "assets" / "screenshots"
     if shots_src.is_dir():
