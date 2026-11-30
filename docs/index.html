@@ -1,1053 +1,592 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Grims Studio — Clear Diagnosis, Clean Cure. Jared Selasie Gallant</title>
-  <meta name="description" content="Grims Studio is a multidisciplinary creative technology studio exploring software, design, science and creative expression. Clear Diagnosis, Clean Cure." />
-  <meta property="og:title" content="Grims Studio — Clear Diagnosis, Clean Cure. Jared Selasie Gallant" />
-  <meta property="og:description" content="Grims Studio is a multidisciplinary creative technology studio exploring software, design, science and creative expression. Clear Diagnosis, Clean Cure." />
+  <title>GRIMS Studio — Creative technology studio</title>
+  <meta name="description" content="GRIMS Studio is a multidisciplinary creative technology studio in Cape Coast, Ghana — engineering, design, research and emerging talent. Where disciplines collide. Where ideas become reality." />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#080808" />
+  <meta property="og:title" content="GRIMS Studio — Creative technology studio" />
+  <meta property="og:description" content="GRIMS Studio is a multidisciplinary creative technology studio in Cape Coast, Ghana — engineering, design, research and emerging talent. Where disciplines collide. Where ideas become reality." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="./og-preview.png" />
-  <style>html.js-fade body{opacity:0}html.js-fade.page-ready body{opacity:1;transition:opacity .4s ease}</style>
-  <script>document.documentElement.classList.add('js-fade');setTimeout(function(){document.documentElement.classList.add('page-ready')},1600);</script>
-  <link rel="modulepreload" href="./anime.esm.min.js" />
-  <link rel="stylesheet" href="./style.css" />
-  <link rel="stylesheet" href="./story.css" />
-  <link rel="icon" href="./grims-mark.svg" type="image/svg+xml" />
-  <link rel="canonical" href="https://jaredselasiegallant-sudo.github.io/Grims-studio/index.html" />
+  <meta property="og:url" content="https://jaredselasiegallant-sudo.github.io/Grims-studio/" />
+  <meta property="og:image" content="https://jaredselasiegallant-sudo.github.io/Grims-studio/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="GRIMS Studio — red fox mascot on a black, white and red brutalist poster" />
+  <meta property="og:site_name" content="GRIMS Studio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GRIMS Studio — Creative technology studio" />
+  <meta name="twitter:description" content="GRIMS Studio is a multidisciplinary creative technology studio in Cape Coast, Ghana — engineering, design, research and emerging talent. Where disciplines collide. Where ideas become reality." />
+  <meta name="twitter:image" content="https://jaredselasiegallant-sudo.github.io/Grims-studio/og-preview.png" />
+  <link rel="canonical" href="https://jaredselasiegallant-sudo.github.io/Grims-studio/" />
+  <link rel="icon" href="./brand/grims-mark.svg" type="image/svg+xml" />
+  <link rel="preload" href="./fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./site.css" />
+  <script type="importmap">{
+    "imports": { "three": "./vendor/three.module.min.js" }
+  }</script>
+  <script>
+    document.documentElement.classList.replace('no-js', 'js');
+    window.setTimeout(function () {
+      document.documentElement.classList.add('is-ready');
+      if (!document.documentElement.classList.contains('anim-ready')) {
+        document.documentElement.classList.add('reveal-failsafe');
+      }
+    }, 1700);
+  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "GRIMS Studio", "url": "https://jaredselasiegallant-sudo.github.io/Grims-studio/", "description": "GRIMS Studio is a multidisciplinary creative technology studio in Cape Coast, Ghana — engineering, design, research and emerging talent. Where disciplines collide. Where ideas become reality.", "email": "jaredselasiegallant@gmail.com", "founder": {"@type": "Person", "name": "Jared Selasie Gallant"}, "address": {"@type": "PostalAddress", "addressLocality": "Cape Coast", "addressCountry": "GH"}, "sameAs": ["https://linkedin.com/in/jared-gallant", "https://github.com/jaredselasiegallant-sudo"]}</script>
 </head>
-<body class="story-body">
+<body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
-False
-  <main id="main">
+  <div class="progress" aria-hidden="true"><span class="progress__bar" id="progress-bar"></span></div>
 
-    <div class="story-page">
-      <div class="story-wrap">
-        
-      <section class="chapter chapter--hero"
-               id="q1-quiet" data-chapter="q1-quiet" data-act="quiet">
-        <div class="scene scene--far" data-parallax="0.06" aria-hidden="true"></div>
-        <div class="scene scene--glow" data-parallax="0.14" data-glow aria-hidden="true"></div>
-        <div class="scene scene--near" data-parallax="0.22" aria-hidden="true"></div>
-        <div class="hero-pin">
-      <div class="chapter-inner chapter-inner--hero">
-        <div class="chapter-art">
-          <div class="hero-orbit" aria-hidden="true"><svg viewBox="0 0 600 600"><circle class="v-line v-line--faint" data-draw cx="300" cy="300" r="236"/><circle class="v-line v-line--faint" data-draw cx="300" cy="300" r="170"/><path class="v-line v-line--faint" data-draw d="M56 300 H544 M300 56 V544"/><circle class="v-dot" cx="300" cy="56" r="3"/></svg></div>
-          
-          <div class="fox-stage fox--sleeping">
-            <svg class="fox fox-hero" viewBox="0 0 320 320" role="img" aria-hidden="true" focusable="false">
-      <title>Kit, the Grims Studio fox</title>
-      <g class="fx-tail">
-        <path d="M218 280 C 272 284 296 238 284 184" fill="none" stroke="#EF7A2C" stroke-width="30" stroke-linecap="round"/>
-        <circle cx="284" cy="184" r="16" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-body">
-        <path d="M160 166 C 114 166 86 208 86 252 C 86 290 118 308 160 308 C 202 308 234 290 234 252 C 234 208 206 166 160 166 Z" fill="#FF8A3D"/>
-        <ellipse cx="160" cy="264" rx="50" ry="40" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-paws">
-        <rect x="122" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-        <rect x="166" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-      </g>
-      
-      <g class="fx-neck">
-        <g class="fx-head">
-          <g class="fx-ear fx-ear-l">
-            <path d="M120 64 L110 18 L156 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M124 54 L116 30 L148 46 Z" fill="#FFCFA8"/>
-          </g>
-          <g class="fx-ear fx-ear-r">
-            <path d="M200 64 L210 18 L164 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M196 54 L204 30 L172 46 Z" fill="#FFCFA8"/>
-          </g>
-          <path d="M160 52 C 116 52 94 82 94 114 C 94 150 124 170 160 170 C 196 170 226 150 226 114 C 226 82 204 52 160 52 Z" fill="#FF8A3D"/>
-          <path d="M160 104 C 134 104 118 120 118 138 C 118 158 138 170 160 170 C 182 170 202 158 202 138 C 202 120 186 104 160 104 Z" fill="#FFE9D2"/>
-          <g class="fx-eyes">
-            <g class="fx-eye fx-eye-l">
-              <ellipse cx="134" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="134" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="137" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-            <g class="fx-eye fx-eye-r">
-              <ellipse cx="186" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="186" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="189" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-          </g>
-          <g class="fx-squint">
-            <path d="M122 100 Q134 90 146 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M174 100 Q186 90 198 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-          </g>
-          <ellipse cx="112" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <ellipse cx="208" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <path d="M152 122 Q160 116 168 122 Q164 132 160 133 Q156 132 152 122 Z" fill="#3A2A21"/>
-          <path d="M160 133 L160 139 M148 141 Q160 150 172 141" fill="none" stroke="#3A2A21" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-      </g>
-    </svg>
-            <div class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></div>
-          </div>
-        </div>
-        <div class="chapter-copy">
-          <p class="eyebrow"><span class="eyebrow__num">Prologue</span> The Quiet World</p>
-          <h1 class="chapter-title">Where disciplines collide.</h1>
-          <p class="pitch">GRIMS is a multidisciplinary creative technology studio — developers, designers, researchers and emerging talent, exploring the space where software, design and science meet.</p>
-          <p class="lede">Where ideas become reality.</p>
-          <div class="chapter-actions">
-            <a class="lead-btn" href="#q2-us">Explore the studio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            
-          </div>
-          <p class="scroll-hint" aria-hidden="true">Scroll to begin <span>↓</span></p>
-        </div>
-      </div></div>
-      </section>
-      <section class="chapter"
-               id="q2-us" data-chapter="q2-us" data-act="us">
-        <div class="scene scene--far" data-parallax="0.06" aria-hidden="true"></div>
-        <div class="scene scene--glow" data-parallax="0.14" data-glow aria-hidden="true"></div>
-        <div class="scene scene--near" data-parallax="0.22" aria-hidden="true"></div>
-        
-      <div class="chapter-inner">
-        <div class="chapter-art">
-          
-          
-          <div class="chapter-visual" data-visual="team">
-      <svg class="visual-svg visual-svg--team" viewBox="0 0 420 340" aria-hidden="true" focusable="false">
-        <circle class="v-line" data-draw cx="210" cy="170" r="132" />
-        <circle class="v-line v-line--faint" data-draw cx="210" cy="170" r="96" />
-        <path class="v-blob" id="blob-a-team" data-morph
-              d="M210 62 C 292 62 340 112 340 170 C 340 236 288 278 210 278 C 132 278 80 236 80 170 C 80 112 128 62 210 62 Z" />
-        <path class="v-ghost" id="blob-b-team"
-              d="M210 46 C 300 70 352 118 330 190 C 310 254 240 292 168 268 C 96 244 62 176 92 118 C 118 68 150 32 210 46 Z" />
-        <g class="v-node">
-          <circle cx="150" cy="152" r="27" />
-          <circle cx="150" cy="143" r="9" />
-          <path d="M127 181 q23 -20 46 0" />
-        </g>
-        <g class="v-node v-node--alt">
-          <circle cx="272" cy="190" r="21" />
-          <circle cx="272" cy="183" r="7" />
-          <path d="M254 211 q18 -15 36 0" />
-        </g>
-        <path class="v-line" data-draw d="M152 182 C 192 208 232 212 270 200" />
-      </svg></div>
-          <div class="fox-stage"><svg class="fox fox-corner" viewBox="0 0 320 320" role="img" aria-hidden="true" focusable="false">
-      <title>Kit, the Grims Studio fox</title>
-      <g class="fx-tail">
-        <path d="M218 280 C 272 284 296 238 284 184" fill="none" stroke="#EF7A2C" stroke-width="30" stroke-linecap="round"/>
-        <circle cx="284" cy="184" r="16" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-body">
-        <path d="M160 166 C 114 166 86 208 86 252 C 86 290 118 308 160 308 C 202 308 234 290 234 252 C 234 208 206 166 160 166 Z" fill="#FF8A3D"/>
-        <ellipse cx="160" cy="264" rx="50" ry="40" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-paws">
-        <rect x="122" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-        <rect x="166" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-      </g>
-      
-      <g class="fx-neck">
-        <g class="fx-head">
-          <g class="fx-ear fx-ear-l">
-            <path d="M120 64 L110 18 L156 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M124 54 L116 30 L148 46 Z" fill="#FFCFA8"/>
-          </g>
-          <g class="fx-ear fx-ear-r">
-            <path d="M200 64 L210 18 L164 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M196 54 L204 30 L172 46 Z" fill="#FFCFA8"/>
-          </g>
-          <path d="M160 52 C 116 52 94 82 94 114 C 94 150 124 170 160 170 C 196 170 226 150 226 114 C 226 82 204 52 160 52 Z" fill="#FF8A3D"/>
-          <path d="M160 104 C 134 104 118 120 118 138 C 118 158 138 170 160 170 C 182 170 202 158 202 138 C 202 120 186 104 160 104 Z" fill="#FFE9D2"/>
-          <g class="fx-eyes">
-            <g class="fx-eye fx-eye-l">
-              <ellipse cx="134" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="134" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="137" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-            <g class="fx-eye fx-eye-r">
-              <ellipse cx="186" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="186" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="189" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-          </g>
-          <g class="fx-squint">
-            <path d="M122 100 Q134 90 146 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M174 100 Q186 90 198 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-          </g>
-          <ellipse cx="112" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <ellipse cx="208" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <path d="M152 122 Q160 116 168 122 Q164 132 160 133 Q156 132 152 122 Z" fill="#3A2A21"/>
-          <path d="M160 133 L160 139 M148 141 Q160 150 172 141" fill="none" stroke="#3A2A21" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-      </g>
-    </svg></div>
-          <div class="fox-stage">
-            <svg class="fox fox-corner" viewBox="0 0 320 320" role="img" aria-hidden="true" focusable="false">
-      <title>Kit, the Grims Studio fox</title>
-      <g class="fx-tail">
-        <path d="M218 280 C 272 284 296 238 284 184" fill="none" stroke="#EF7A2C" stroke-width="30" stroke-linecap="round"/>
-        <circle cx="284" cy="184" r="16" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-body">
-        <path d="M160 166 C 114 166 86 208 86 252 C 86 290 118 308 160 308 C 202 308 234 290 234 252 C 234 208 206 166 160 166 Z" fill="#FF8A3D"/>
-        <ellipse cx="160" cy="264" rx="50" ry="40" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-paws">
-        <rect x="122" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-        <rect x="166" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-      </g>
-      
-      <g class="fx-neck">
-        <g class="fx-head">
-          <g class="fx-ear fx-ear-l">
-            <path d="M120 64 L110 18 L156 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M124 54 L116 30 L148 46 Z" fill="#FFCFA8"/>
-          </g>
-          <g class="fx-ear fx-ear-r">
-            <path d="M200 64 L210 18 L164 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M196 54 L204 30 L172 46 Z" fill="#FFCFA8"/>
-          </g>
-          <path d="M160 52 C 116 52 94 82 94 114 C 94 150 124 170 160 170 C 196 170 226 150 226 114 C 226 82 204 52 160 52 Z" fill="#FF8A3D"/>
-          <path d="M160 104 C 134 104 118 120 118 138 C 118 158 138 170 160 170 C 182 170 202 158 202 138 C 202 120 186 104 160 104 Z" fill="#FFE9D2"/>
-          <g class="fx-eyes">
-            <g class="fx-eye fx-eye-l">
-              <ellipse cx="134" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="134" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="137" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-            <g class="fx-eye fx-eye-r">
-              <ellipse cx="186" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="186" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="189" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-          </g>
-          <g class="fx-squint">
-            <path d="M122 100 Q134 90 146 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M174 100 Q186 90 198 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-          </g>
-          <ellipse cx="112" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <ellipse cx="208" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <path d="M152 122 Q160 116 168 122 Q164 132 160 133 Q156 132 152 122 Z" fill="#3A2A21"/>
-          <path d="M160 133 L160 139 M148 141 Q160 150 172 141" fill="none" stroke="#3A2A21" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-      </g>
-    </svg>
-            
-          </div>
-        </div>
-        <div class="chapter-copy">
-          <p class="eyebrow"><span class="eyebrow__num">Chapter One</span> Who We Are</p>
-          <h2 class="chapter-title">Science, meet craft.</h2>
-          <p class="pitch">We bring different disciplines under one roof and build meaningful digital experiences. Great ideas can come from anywhere — and different skills become more powerful together.</p>
-          <p class="lede">Curiosity before convention.</p>
-          <div class="chapter-actions">
-            <a class="lead-btn" href="#q3-pillars">What we explore <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <div class="chapter-nav"><a class="back" href="#q1-quiet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></a><a class="next" href="#q3-pillars"><span>What we explore</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-          </div>
-          
-        </div>
-      </div>
-      </section>
-      <section class="chapter"
-               id="q3-pillars" data-chapter="q3-pillars" data-act="pillars">
-        <div class="scene scene--far" data-parallax="0.06" aria-hidden="true"></div>
-        <div class="scene scene--glow" data-parallax="0.14" data-glow aria-hidden="true"></div>
-        <div class="scene scene--near" data-parallax="0.22" aria-hidden="true"></div>
-        
-      <div class="chapter-inner">
-        <div class="chapter-art">
-          
-          
-          <div class="chapter-visual" data-visual="pillars">
-      <svg class="visual-svg visual-svg--pillars" viewBox="0 0 420 340" aria-hidden="true" focusable="false">
-        <circle class="v-line v-line--faint" data-draw cx="210" cy="170" r="132" />
-        <path class="v-line" data-draw d="M210 38 V302 M78 170 H342" />
-        <g class="v-node">
-          <circle cx="210" cy="74" r="26" />
-          <path d="M198 74 h24 M210 62 v24" />
-        </g>
-        <g class="v-node v-node--alt">
-          <circle cx="306" cy="170" r="26" />
-          <path d="M294 170 h24 M306 158 v24" />
-        </g>
-        <g class="v-node">
-          <circle cx="210" cy="266" r="26" />
-          <path d="M198 266 h24 M210 254 v24" />
-        </g>
-        <g class="v-node v-node--alt">
-          <circle cx="114" cy="170" r="26" />
-          <path d="M102 170 h24 M114 158 v24" />
-        </g>
-        <circle class="v-dot" cx="210" cy="170" r="5" />
-      </svg></div>
-          <div class="fox-stage"><svg class="fox fox-corner" viewBox="0 0 320 320" role="img" aria-hidden="true" focusable="false">
-      <title>Kit, the Grims Studio fox</title>
-      <g class="fx-tail">
-        <path d="M218 280 C 272 284 296 238 284 184" fill="none" stroke="#EF7A2C" stroke-width="30" stroke-linecap="round"/>
-        <circle cx="284" cy="184" r="16" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-body">
-        <path d="M160 166 C 114 166 86 208 86 252 C 86 290 118 308 160 308 C 202 308 234 290 234 252 C 234 208 206 166 160 166 Z" fill="#FF8A3D"/>
-        <ellipse cx="160" cy="264" rx="50" ry="40" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-paws">
-        <rect x="122" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-        <rect x="166" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-      </g>
-      
-      <g class="fx-neck">
-        <g class="fx-head">
-          <g class="fx-ear fx-ear-l">
-            <path d="M120 64 L110 18 L156 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M124 54 L116 30 L148 46 Z" fill="#FFCFA8"/>
-          </g>
-          <g class="fx-ear fx-ear-r">
-            <path d="M200 64 L210 18 L164 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M196 54 L204 30 L172 46 Z" fill="#FFCFA8"/>
-          </g>
-          <path d="M160 52 C 116 52 94 82 94 114 C 94 150 124 170 160 170 C 196 170 226 150 226 114 C 226 82 204 52 160 52 Z" fill="#FF8A3D"/>
-          <path d="M160 104 C 134 104 118 120 118 138 C 118 158 138 170 160 170 C 182 170 202 158 202 138 C 202 120 186 104 160 104 Z" fill="#FFE9D2"/>
-          <g class="fx-eyes">
-            <g class="fx-eye fx-eye-l">
-              <ellipse cx="134" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="134" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="137" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-            <g class="fx-eye fx-eye-r">
-              <ellipse cx="186" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="186" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="189" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-          </g>
-          <g class="fx-squint">
-            <path d="M122 100 Q134 90 146 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M174 100 Q186 90 198 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-          </g>
-          <ellipse cx="112" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <ellipse cx="208" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <path d="M152 122 Q160 116 168 122 Q164 132 160 133 Q156 132 152 122 Z" fill="#3A2A21"/>
-          <path d="M160 133 L160 139 M148 141 Q160 150 172 141" fill="none" stroke="#3A2A21" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-      </g>
-    </svg></div>
-          <div class="fox-stage">
-            <svg class="fox fox-corner" viewBox="0 0 320 320" role="img" aria-hidden="true" focusable="false">
-      <title>Kit, the Grims Studio fox</title>
-      <g class="fx-tail">
-        <path d="M218 280 C 272 284 296 238 284 184" fill="none" stroke="#EF7A2C" stroke-width="30" stroke-linecap="round"/>
-        <circle cx="284" cy="184" r="16" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-body">
-        <path d="M160 166 C 114 166 86 208 86 252 C 86 290 118 308 160 308 C 202 308 234 290 234 252 C 234 208 206 166 160 166 Z" fill="#FF8A3D"/>
-        <ellipse cx="160" cy="264" rx="50" ry="40" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-paws">
-        <rect x="122" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-        <rect x="166" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-      </g>
-      
-      <g class="fx-neck">
-        <g class="fx-head">
-          <g class="fx-ear fx-ear-l">
-            <path d="M120 64 L110 18 L156 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M124 54 L116 30 L148 46 Z" fill="#FFCFA8"/>
-          </g>
-          <g class="fx-ear fx-ear-r">
-            <path d="M200 64 L210 18 L164 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M196 54 L204 30 L172 46 Z" fill="#FFCFA8"/>
-          </g>
-          <path d="M160 52 C 116 52 94 82 94 114 C 94 150 124 170 160 170 C 196 170 226 150 226 114 C 226 82 204 52 160 52 Z" fill="#FF8A3D"/>
-          <path d="M160 104 C 134 104 118 120 118 138 C 118 158 138 170 160 170 C 182 170 202 158 202 138 C 202 120 186 104 160 104 Z" fill="#FFE9D2"/>
-          <g class="fx-eyes">
-            <g class="fx-eye fx-eye-l">
-              <ellipse cx="134" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="134" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="137" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-            <g class="fx-eye fx-eye-r">
-              <ellipse cx="186" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="186" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="189" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-          </g>
-          <g class="fx-squint">
-            <path d="M122 100 Q134 90 146 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M174 100 Q186 90 198 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-          </g>
-          <ellipse cx="112" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <ellipse cx="208" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <path d="M152 122 Q160 116 168 122 Q164 132 160 133 Q156 132 152 122 Z" fill="#3A2A21"/>
-          <path d="M160 133 L160 139 M148 141 Q160 150 172 141" fill="none" stroke="#3A2A21" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-      </g>
-    </svg>
-            
-          </div>
-        </div>
-        <div class="chapter-copy">
-          <p class="eyebrow"><span class="eyebrow__num">Chapter Two</span> What We Explore</p>
-          <h2 class="chapter-title">Four ways in.</h2>
-          <p class="pitch">Engineering &amp; development. Creative &amp; design. Research &amp; innovation. Emerging talent. Four pillars, one studio — each a door into the same work.</p>
-          <p class="lede">Different disciplines. Shared curiosity.</p>
-          <div class="chapter-actions">
-            <a class="lead-btn" href="#q4-make">See the work <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <div class="chapter-nav"><a class="back" href="#q2-us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></a><a class="next" href="#q4-make"><span>Selected work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-          </div>
-          
-        </div>
-      </div>
-      <div class="pillars-grid">
-        
-          <a class="pillar-card" href="./applications.html">
-            <span class="pillar-card__num">01</span>
-            <h3 class="pillar-card__title">Engineering &amp; Development</h3>
-            <p class="pillar-card__desc">Software engineering, web and desktop apps, AI-enabled tools and experimental systems.</p>
-            <span class="pillar-card__more">Explore <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </a>
-          <a class="pillar-card" href="./applications.html">
-            <span class="pillar-card__num">02</span>
-            <h3 class="pillar-card__title">Creative &amp; Design</h3>
-            <p class="pillar-card__desc">Visual identity, UI/UX, motion, illustration and interactive digital product design.</p>
-            <span class="pillar-card__more">Explore <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </a>
-          <a class="pillar-card" href="./studio.html">
-            <span class="pillar-card__num">03</span>
-            <h3 class="pillar-card__title">Research &amp; Innovation</h3>
-            <p class="pillar-card__desc">Biomedical technology, scientific exploration, emerging tech and experimental prototyping.</p>
-            <span class="pillar-card__more">Explore <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </a>
-          <a class="pillar-card" href="#q6-join">
-            <span class="pillar-card__num">04</span>
-            <h3 class="pillar-card__title">Emerging Talent</h3>
-            <p class="pillar-card__desc">Mentorship, learning opportunities and collaborative projects for people developing their skills.</p>
-            <span class="pillar-card__more">Explore <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </a>
-      </div>
-      </section>
-      <section class="chapter"
-               id="q4-make" data-chapter="q4-make" data-act="make">
-        <div class="scene scene--far" data-parallax="0.06" aria-hidden="true"></div>
-        <div class="scene scene--glow" data-parallax="0.14" data-glow aria-hidden="true"></div>
-        <div class="scene scene--near" data-parallax="0.22" aria-hidden="true"></div>
-        
-      <div class="chapter-inner">
-        <div class="chapter-art">
-          
-          
-          <div class="chapter-visual" data-visual="work">
-      <div class="visual-board" aria-hidden="true">
-        <article class="mini-card mini-card--a">
-          <span class="mini-card__bar"></span>
-          <span class="mini-card__mono">GS</span>
-          <span class="mini-card__line"></span>
-          <span class="mini-card__line mini-card__line--short"></span>
-          <span class="mini-card__dot"></span>
-        </article>
-        <article class="mini-card mini-card--b">
-          <span class="mini-card__bar"></span>
-          <span class="mini-card__mono">DM</span>
-          <span class="mini-card__line"></span>
-          <span class="mini-card__line mini-card__line--short"></span>
-          <span class="mini-card__dot"></span>
-        </article>
-        <article class="mini-card mini-card--c">
-          <span class="mini-card__bar"></span>
-          <span class="mini-card__mono">LX</span>
-          <span class="mini-card__line"></span>
-          <span class="mini-card__line mini-card__line--short"></span>
-          <span class="mini-card__dot"></span>
-        </article>
-      </div></div>
-          <div class="fox-stage"><svg class="fox fox-corner" viewBox="0 0 320 320" role="img" aria-hidden="true" focusable="false">
-      <title>Kit, the Grims Studio fox</title>
-      <g class="fx-tail">
-        <path d="M218 280 C 272 284 296 238 284 184" fill="none" stroke="#EF7A2C" stroke-width="30" stroke-linecap="round"/>
-        <circle cx="284" cy="184" r="16" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-body">
-        <path d="M160 166 C 114 166 86 208 86 252 C 86 290 118 308 160 308 C 202 308 234 290 234 252 C 234 208 206 166 160 166 Z" fill="#FF8A3D"/>
-        <ellipse cx="160" cy="264" rx="50" ry="40" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-paws">
-        <rect x="122" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-        <rect x="166" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-      </g>
-      
-      <g class="fx-neck">
-        <g class="fx-head">
-          <g class="fx-ear fx-ear-l">
-            <path d="M120 64 L110 18 L156 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M124 54 L116 30 L148 46 Z" fill="#FFCFA8"/>
-          </g>
-          <g class="fx-ear fx-ear-r">
-            <path d="M200 64 L210 18 L164 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M196 54 L204 30 L172 46 Z" fill="#FFCFA8"/>
-          </g>
-          <path d="M160 52 C 116 52 94 82 94 114 C 94 150 124 170 160 170 C 196 170 226 150 226 114 C 226 82 204 52 160 52 Z" fill="#FF8A3D"/>
-          <path d="M160 104 C 134 104 118 120 118 138 C 118 158 138 170 160 170 C 182 170 202 158 202 138 C 202 120 186 104 160 104 Z" fill="#FFE9D2"/>
-          <g class="fx-eyes">
-            <g class="fx-eye fx-eye-l">
-              <ellipse cx="134" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="134" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="137" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-            <g class="fx-eye fx-eye-r">
-              <ellipse cx="186" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="186" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="189" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-          </g>
-          <g class="fx-squint">
-            <path d="M122 100 Q134 90 146 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M174 100 Q186 90 198 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-          </g>
-          <ellipse cx="112" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <ellipse cx="208" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <path d="M152 122 Q160 116 168 122 Q164 132 160 133 Q156 132 152 122 Z" fill="#3A2A21"/>
-          <path d="M160 133 L160 139 M148 141 Q160 150 172 141" fill="none" stroke="#3A2A21" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-      </g>
-    </svg></div>
-          <div class="fox-stage">
-            <svg class="fox fox-corner" viewBox="0 0 320 320" role="img" aria-hidden="true" focusable="false">
-      <title>Kit, the Grims Studio fox</title>
-      <g class="fx-tail">
-        <path d="M218 280 C 272 284 296 238 284 184" fill="none" stroke="#EF7A2C" stroke-width="30" stroke-linecap="round"/>
-        <circle cx="284" cy="184" r="16" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-body">
-        <path d="M160 166 C 114 166 86 208 86 252 C 86 290 118 308 160 308 C 202 308 234 290 234 252 C 234 208 206 166 160 166 Z" fill="#FF8A3D"/>
-        <ellipse cx="160" cy="264" rx="50" ry="40" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-paws">
-        <rect x="122" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-        <rect x="166" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-      </g>
-      
-      <g class="fx-neck">
-        <g class="fx-head">
-          <g class="fx-ear fx-ear-l">
-            <path d="M120 64 L110 18 L156 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M124 54 L116 30 L148 46 Z" fill="#FFCFA8"/>
-          </g>
-          <g class="fx-ear fx-ear-r">
-            <path d="M200 64 L210 18 L164 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M196 54 L204 30 L172 46 Z" fill="#FFCFA8"/>
-          </g>
-          <path d="M160 52 C 116 52 94 82 94 114 C 94 150 124 170 160 170 C 196 170 226 150 226 114 C 226 82 204 52 160 52 Z" fill="#FF8A3D"/>
-          <path d="M160 104 C 134 104 118 120 118 138 C 118 158 138 170 160 170 C 182 170 202 158 202 138 C 202 120 186 104 160 104 Z" fill="#FFE9D2"/>
-          <g class="fx-eyes">
-            <g class="fx-eye fx-eye-l">
-              <ellipse cx="134" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="134" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="137" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-            <g class="fx-eye fx-eye-r">
-              <ellipse cx="186" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="186" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="189" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-          </g>
-          <g class="fx-squint">
-            <path d="M122 100 Q134 90 146 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M174 100 Q186 90 198 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-          </g>
-          <ellipse cx="112" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <ellipse cx="208" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <path d="M152 122 Q160 116 168 122 Q164 132 160 133 Q156 132 152 122 Z" fill="#3A2A21"/>
-          <path d="M160 133 L160 139 M148 141 Q160 150 172 141" fill="none" stroke="#3A2A21" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-      </g>
-    </svg>
-            
-          </div>
-        </div>
-        <div class="chapter-copy">
-          <p class="eyebrow"><span class="eyebrow__num">Chapter Three</span> Selected Works</p>
-          <h2 class="chapter-title">Made to be used.</h2>
-          <p class="pitch">Offline-first apps, games, and design work — real projects, honestly labeled by status. No accounts, no noise. Just things that work when you do.</p>
-          <p class="lede">Honest software, honestly labeled.</p>
-          <div class="chapter-actions">
-            <a class="lead-btn" href="./applications.html">See all work <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <div class="chapter-nav"><a class="back" href="#q3-pillars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></a><a class="next" href="#q5-studio"><span>Inside the studio</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-          </div>
-          
-        </div>
-      </div>
-      </section>
-      <section class="chapter"
-               id="q5-studio" data-chapter="q5-studio" data-act="studio">
-        <div class="scene scene--far" data-parallax="0.06" aria-hidden="true"></div>
-        <div class="scene scene--glow" data-parallax="0.14" data-glow aria-hidden="true"></div>
-        <div class="scene scene--near" data-parallax="0.22" aria-hidden="true"></div>
-        
-      <div class="chapter-inner">
-        <div class="chapter-art">
-          
-          
-          <div class="chapter-visual" data-visual="studio">
-      <svg class="visual-svg visual-svg--studio" viewBox="0 0 420 340" aria-hidden="true" focusable="false">
-        <path class="v-line" data-draw d="M70 262 H350 M70 262 V122 H350 V262" />
-        <path class="v-line" data-draw d="M108 262 V208 H190 V262" />
-        <path class="v-line" data-draw d="M246 152 h74 v58 h-74 z" />
-        <circle class="v-line" data-draw cx="283" cy="181" r="18" />
-        <path class="v-line v-line--faint" data-draw d="M54 90 H366 M54 300 H366" />
-        <g class="v-cross">
-          <path d="M36 170 H100 M320 170 H384" />
-          <circle cx="210" cy="170" r="88" stroke-dasharray="2 9" />
-        </g>
-        <circle class="v-dot" cx="350" cy="122" r="4" />
-        <circle class="v-dot" cx="70" cy="262" r="4" />
-      </svg></div>
-          <div class="fox-stage"><svg class="fox fox-corner" viewBox="0 0 320 320" role="img" aria-hidden="true" focusable="false">
-      <title>Kit, the Grims Studio fox</title>
-      <g class="fx-tail">
-        <path d="M218 280 C 272 284 296 238 284 184" fill="none" stroke="#EF7A2C" stroke-width="30" stroke-linecap="round"/>
-        <circle cx="284" cy="184" r="16" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-body">
-        <path d="M160 166 C 114 166 86 208 86 252 C 86 290 118 308 160 308 C 202 308 234 290 234 252 C 234 208 206 166 160 166 Z" fill="#FF8A3D"/>
-        <ellipse cx="160" cy="264" rx="50" ry="40" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-paws">
-        <rect x="122" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-        <rect x="166" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-      </g>
-      
-      <g class="fx-neck">
-        <g class="fx-head">
-          <g class="fx-ear fx-ear-l">
-            <path d="M120 64 L110 18 L156 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M124 54 L116 30 L148 46 Z" fill="#FFCFA8"/>
-          </g>
-          <g class="fx-ear fx-ear-r">
-            <path d="M200 64 L210 18 L164 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M196 54 L204 30 L172 46 Z" fill="#FFCFA8"/>
-          </g>
-          <path d="M160 52 C 116 52 94 82 94 114 C 94 150 124 170 160 170 C 196 170 226 150 226 114 C 226 82 204 52 160 52 Z" fill="#FF8A3D"/>
-          <path d="M160 104 C 134 104 118 120 118 138 C 118 158 138 170 160 170 C 182 170 202 158 202 138 C 202 120 186 104 160 104 Z" fill="#FFE9D2"/>
-          <g class="fx-eyes">
-            <g class="fx-eye fx-eye-l">
-              <ellipse cx="134" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="134" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="137" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-            <g class="fx-eye fx-eye-r">
-              <ellipse cx="186" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="186" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="189" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-          </g>
-          <g class="fx-squint">
-            <path d="M122 100 Q134 90 146 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M174 100 Q186 90 198 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-          </g>
-          <ellipse cx="112" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <ellipse cx="208" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <path d="M152 122 Q160 116 168 122 Q164 132 160 133 Q156 132 152 122 Z" fill="#3A2A21"/>
-          <path d="M160 133 L160 139 M148 141 Q160 150 172 141" fill="none" stroke="#3A2A21" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-      </g>
-    </svg></div>
-          <div class="fox-stage">
-            <svg class="fox fox-corner" viewBox="0 0 320 320" role="img" aria-hidden="true" focusable="false">
-      <title>Kit, the Grims Studio fox</title>
-      <g class="fx-tail">
-        <path d="M218 280 C 272 284 296 238 284 184" fill="none" stroke="#EF7A2C" stroke-width="30" stroke-linecap="round"/>
-        <circle cx="284" cy="184" r="16" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-body">
-        <path d="M160 166 C 114 166 86 208 86 252 C 86 290 118 308 160 308 C 202 308 234 290 234 252 C 234 208 206 166 160 166 Z" fill="#FF8A3D"/>
-        <ellipse cx="160" cy="264" rx="50" ry="40" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-paws">
-        <rect x="122" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-        <rect x="166" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-      </g>
-      
-      <g class="fx-neck">
-        <g class="fx-head">
-          <g class="fx-ear fx-ear-l">
-            <path d="M120 64 L110 18 L156 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M124 54 L116 30 L148 46 Z" fill="#FFCFA8"/>
-          </g>
-          <g class="fx-ear fx-ear-r">
-            <path d="M200 64 L210 18 L164 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M196 54 L204 30 L172 46 Z" fill="#FFCFA8"/>
-          </g>
-          <path d="M160 52 C 116 52 94 82 94 114 C 94 150 124 170 160 170 C 196 170 226 150 226 114 C 226 82 204 52 160 52 Z" fill="#FF8A3D"/>
-          <path d="M160 104 C 134 104 118 120 118 138 C 118 158 138 170 160 170 C 182 170 202 158 202 138 C 202 120 186 104 160 104 Z" fill="#FFE9D2"/>
-          <g class="fx-eyes">
-            <g class="fx-eye fx-eye-l">
-              <ellipse cx="134" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="134" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="137" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-            <g class="fx-eye fx-eye-r">
-              <ellipse cx="186" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="186" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="189" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-          </g>
-          <g class="fx-squint">
-            <path d="M122 100 Q134 90 146 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M174 100 Q186 90 198 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-          </g>
-          <ellipse cx="112" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <ellipse cx="208" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <path d="M152 122 Q160 116 168 122 Q164 132 160 133 Q156 132 152 122 Z" fill="#3A2A21"/>
-          <path d="M160 133 L160 139 M148 141 Q160 150 172 141" fill="none" stroke="#3A2A21" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-      </g>
-    </svg>
-            
-          </div>
-        </div>
-        <div class="chapter-copy">
-          <p class="eyebrow"><span class="eyebrow__num">Chapter Four</span> Inside GRIMS</p>
-          <h2 class="chapter-title">Where it gets built.</h2>
-          <p class="pitch">A small, founder-led studio: a lab bench on one side, a code editor on the other. The craft lives in the space between them.</p>
-          <p class="lede">Research. Development. Design.</p>
-          <div class="chapter-actions">
-            <a class="lead-btn" href="./studio.html">Step inside <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <div class="chapter-nav"><a class="back" href="#q4-make"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></a><a class="next" href="#q6-join"><span>Join the studio</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-          </div>
-          
-        </div>
-      </div>
-      </section>
-      <section class="chapter"
-               id="q6-join" data-chapter="q6-join" data-act="join">
-        <div class="scene scene--far" data-parallax="0.06" aria-hidden="true"></div>
-        <div class="scene scene--glow" data-parallax="0.14" data-glow aria-hidden="true"></div>
-        <div class="scene scene--near" data-parallax="0.22" aria-hidden="true"></div>
-        
-      <div class="chapter-inner">
-        <div class="chapter-art">
-          
-          
-          <div class="chapter-visual" data-visual="join">
-      <svg class="visual-svg visual-svg--join" viewBox="0 0 420 340" aria-hidden="true" focusable="false">
-        <path class="v-line v-line--faint" data-draw d="M40 250 C 120 250 120 110 210 110 C 300 110 300 250 380 250" />
-        <g class="v-node">
-          <circle cx="110" cy="220" r="22" />
-          <circle cx="110" cy="213" r="7" />
-          <path d="M94 238 q16 -14 32 0" />
-        </g>
-        <g class="v-node v-node--alt">
-          <circle cx="310" cy="220" r="22" />
-          <circle cx="310" cy="213" r="7" />
-          <path d="M294 238 q16 -14 32 0" />
-        </g>
-        <g class="v-node">
-          <circle cx="210" cy="120" r="30" />
-          <circle cx="210" cy="111" r="10" />
-          <path d="M188 146 q22 -18 44 0" />
-        </g>
-        <path class="v-line" data-draw d="M132 214 C 168 190 180 150 196 138" />
-        <path class="v-line" data-draw d="M288 214 C 252 190 240 150 224 138" />
-      </svg></div>
-          <div class="fox-stage"><svg class="fox fox-corner" viewBox="0 0 320 320" role="img" aria-hidden="true" focusable="false">
-      <title>Kit, the Grims Studio fox</title>
-      <g class="fx-tail">
-        <path d="M218 280 C 272 284 296 238 284 184" fill="none" stroke="#EF7A2C" stroke-width="30" stroke-linecap="round"/>
-        <circle cx="284" cy="184" r="16" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-body">
-        <path d="M160 166 C 114 166 86 208 86 252 C 86 290 118 308 160 308 C 202 308 234 290 234 252 C 234 208 206 166 160 166 Z" fill="#FF8A3D"/>
-        <ellipse cx="160" cy="264" rx="50" ry="40" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-paws">
-        <rect x="122" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-        <rect x="166" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-      </g>
-      
-      <g class="fx-neck">
-        <g class="fx-head">
-          <g class="fx-ear fx-ear-l">
-            <path d="M120 64 L110 18 L156 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M124 54 L116 30 L148 46 Z" fill="#FFCFA8"/>
-          </g>
-          <g class="fx-ear fx-ear-r">
-            <path d="M200 64 L210 18 L164 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M196 54 L204 30 L172 46 Z" fill="#FFCFA8"/>
-          </g>
-          <path d="M160 52 C 116 52 94 82 94 114 C 94 150 124 170 160 170 C 196 170 226 150 226 114 C 226 82 204 52 160 52 Z" fill="#FF8A3D"/>
-          <path d="M160 104 C 134 104 118 120 118 138 C 118 158 138 170 160 170 C 182 170 202 158 202 138 C 202 120 186 104 160 104 Z" fill="#FFE9D2"/>
-          <g class="fx-eyes">
-            <g class="fx-eye fx-eye-l">
-              <ellipse cx="134" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="134" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="137" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-            <g class="fx-eye fx-eye-r">
-              <ellipse cx="186" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="186" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="189" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-          </g>
-          <g class="fx-squint">
-            <path d="M122 100 Q134 90 146 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M174 100 Q186 90 198 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-          </g>
-          <ellipse cx="112" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <ellipse cx="208" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <path d="M152 122 Q160 116 168 122 Q164 132 160 133 Q156 132 152 122 Z" fill="#3A2A21"/>
-          <path d="M160 133 L160 139 M148 141 Q160 150 172 141" fill="none" stroke="#3A2A21" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-      </g>
-    </svg></div>
-          <div class="fox-stage">
-            <svg class="fox fox-corner" viewBox="0 0 320 320" role="img" aria-hidden="true" focusable="false">
-      <title>Kit, the Grims Studio fox</title>
-      <g class="fx-tail">
-        <path d="M218 280 C 272 284 296 238 284 184" fill="none" stroke="#EF7A2C" stroke-width="30" stroke-linecap="round"/>
-        <circle cx="284" cy="184" r="16" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-body">
-        <path d="M160 166 C 114 166 86 208 86 252 C 86 290 118 308 160 308 C 202 308 234 290 234 252 C 234 208 206 166 160 166 Z" fill="#FF8A3D"/>
-        <ellipse cx="160" cy="264" rx="50" ry="40" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-paws">
-        <rect x="122" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-        <rect x="166" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-      </g>
-      
-      <g class="fx-neck">
-        <g class="fx-head">
-          <g class="fx-ear fx-ear-l">
-            <path d="M120 64 L110 18 L156 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M124 54 L116 30 L148 46 Z" fill="#FFCFA8"/>
-          </g>
-          <g class="fx-ear fx-ear-r">
-            <path d="M200 64 L210 18 L164 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M196 54 L204 30 L172 46 Z" fill="#FFCFA8"/>
-          </g>
-          <path d="M160 52 C 116 52 94 82 94 114 C 94 150 124 170 160 170 C 196 170 226 150 226 114 C 226 82 204 52 160 52 Z" fill="#FF8A3D"/>
-          <path d="M160 104 C 134 104 118 120 118 138 C 118 158 138 170 160 170 C 182 170 202 158 202 138 C 202 120 186 104 160 104 Z" fill="#FFE9D2"/>
-          <g class="fx-eyes">
-            <g class="fx-eye fx-eye-l">
-              <ellipse cx="134" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="134" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="137" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-            <g class="fx-eye fx-eye-r">
-              <ellipse cx="186" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="186" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="189" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-          </g>
-          <g class="fx-squint">
-            <path d="M122 100 Q134 90 146 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M174 100 Q186 90 198 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-          </g>
-          <ellipse cx="112" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <ellipse cx="208" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <path d="M152 122 Q160 116 168 122 Q164 132 160 133 Q156 132 152 122 Z" fill="#3A2A21"/>
-          <path d="M160 133 L160 139 M148 141 Q160 150 172 141" fill="none" stroke="#3A2A21" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-      </g>
-    </svg>
-            
-          </div>
-        </div>
-        <div class="chapter-copy">
-          <p class="eyebrow"><span class="eyebrow__num">Chapter Five</span> Join the Studio</p>
-          <h2 class="chapter-title">You have to be curious enough to begin.</h2>
-          <p class="pitch">You don&#x27;t have to be an expert to start. We welcome students and early-career creatives who want to learn, contribute and build — through mentorship, project collaboration and, when available, internships.</p>
-          <p class="lede">No forms. Just a direct line.</p>
-          <div class="chapter-actions">
-            <a class="lead-btn" href="mailto:jaredselasiegallant@gmail.com">Write to us <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <div class="chapter-nav"><a class="back" href="#q5-studio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></a><a class="next" href="#q7-end"><span>The story continues</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-          </div>
-          
-        </div>
-      </div>
-      <div class="join-panel">
-        <ul class="pathway-list">
-          
-          <li class="pathway">
-            <span class="pathway__name">Employment</span>
-            <span class="pathway__status pathway__status--closed">Closed</span>
-            <span class="pathway__desc">Formal paid roles — advertised here only when open.</span>
-          </li>
-          <li class="pathway">
-            <span class="pathway__name">Internships</span>
-            <span class="pathway__status pathway__status--planned">Planned</span>
-            <span class="pathway__desc">Structured, supervised project experience — not yet running.</span>
-          </li>
-          <li class="pathway">
-            <span class="pathway__name">Mentorship</span>
-            <span class="pathway__status pathway__status--open">Open</span>
-            <span class="pathway__desc">Guidance and feedback on your work, scope agreed up front.</span>
-          </li>
-          <li class="pathway">
-            <span class="pathway__name">Project collaboration</span>
-            <span class="pathway__status pathway__status--open">Open</span>
-            <span class="pathway__desc">Contribute to a specific project; credit and expectations agreed first.</span>
-          </li>
-          <li class="pathway">
-            <span class="pathway__name">Community</span>
-            <span class="pathway__status pathway__status--planned">Planned</span>
-            <span class="pathway__desc">No formal programme yet — write to us to express interest.</span>
-          </li>
-        </ul>
-        <p class="join-note">No open roles are guaranteed. For anyone under 18, a parent or guardian must be involved, and we never request sensitive personal information by form — email us directly.</p>
-      </div>
-      </section>
-      <section class="chapter"
-               id="q7-end" data-chapter="q7-end" data-act="end">
-        <div class="scene scene--far" data-parallax="0.06" aria-hidden="true"></div>
-        <div class="scene scene--glow" data-parallax="0.14" data-glow aria-hidden="true"></div>
-        <div class="scene scene--near" data-parallax="0.22" aria-hidden="true"></div>
-        
-      <div class="chapter-inner">
-        <div class="chapter-art">
-          
-          
-          <div class="chapter-visual" data-visual="note">
-      <svg class="visual-svg visual-svg--note" viewBox="0 0 420 340" aria-hidden="true" focusable="false">
-        <path class="v-line v-line--faint" data-draw
-              d="M28 286 C 120 286 118 120 214 118 C 314 116 296 236 392 154" />
-        <path id="end-track"
-              d="M28 286 C 120 286 118 120 214 118 C 314 116 296 236 392 154"
-              fill="none" stroke="none" />
-        <g class="plane">
-          <path d="M0 0 L-58 19 L-19 31 L-8 60 L7 27 L46 21 Z" />
-          <path class="plane__fold" d="M-19 31 L46 21" />
-        </g>
-        <circle class="v-dot" cx="28" cy="286" r="4" />
-      </svg></div>
-          <div class="fox-stage"><svg class="fox fox-corner" viewBox="0 0 320 320" role="img" aria-hidden="true" focusable="false">
-      <title>Kit, the Grims Studio fox</title>
-      <g class="fx-tail">
-        <path d="M218 280 C 272 284 296 238 284 184" fill="none" stroke="#EF7A2C" stroke-width="30" stroke-linecap="round"/>
-        <circle cx="284" cy="184" r="16" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-body">
-        <path d="M160 166 C 114 166 86 208 86 252 C 86 290 118 308 160 308 C 202 308 234 290 234 252 C 234 208 206 166 160 166 Z" fill="#FF8A3D"/>
-        <ellipse cx="160" cy="264" rx="50" ry="40" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-paws">
-        <rect x="122" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-        <rect x="166" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-      </g>
-      
-      <g class="fx-neck">
-        <g class="fx-head">
-          <g class="fx-ear fx-ear-l">
-            <path d="M120 64 L110 18 L156 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M124 54 L116 30 L148 46 Z" fill="#FFCFA8"/>
-          </g>
-          <g class="fx-ear fx-ear-r">
-            <path d="M200 64 L210 18 L164 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M196 54 L204 30 L172 46 Z" fill="#FFCFA8"/>
-          </g>
-          <path d="M160 52 C 116 52 94 82 94 114 C 94 150 124 170 160 170 C 196 170 226 150 226 114 C 226 82 204 52 160 52 Z" fill="#FF8A3D"/>
-          <path d="M160 104 C 134 104 118 120 118 138 C 118 158 138 170 160 170 C 182 170 202 158 202 138 C 202 120 186 104 160 104 Z" fill="#FFE9D2"/>
-          <g class="fx-eyes">
-            <g class="fx-eye fx-eye-l">
-              <ellipse cx="134" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="134" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="137" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-            <g class="fx-eye fx-eye-r">
-              <ellipse cx="186" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="186" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="189" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-          </g>
-          <g class="fx-squint">
-            <path d="M122 100 Q134 90 146 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M174 100 Q186 90 198 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-          </g>
-          <ellipse cx="112" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <ellipse cx="208" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <path d="M152 122 Q160 116 168 122 Q164 132 160 133 Q156 132 152 122 Z" fill="#3A2A21"/>
-          <path d="M160 133 L160 139 M148 141 Q160 150 172 141" fill="none" stroke="#3A2A21" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-      </g>
-    </svg></div>
-          <div class="fox-stage">
-            <svg class="fox fox-corner" viewBox="0 0 320 320" role="img" aria-hidden="true" focusable="false">
-      <title>Kit, the Grims Studio fox</title>
-      <g class="fx-tail">
-        <path d="M218 280 C 272 284 296 238 284 184" fill="none" stroke="#EF7A2C" stroke-width="30" stroke-linecap="round"/>
-        <circle cx="284" cy="184" r="16" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-body">
-        <path d="M160 166 C 114 166 86 208 86 252 C 86 290 118 308 160 308 C 202 308 234 290 234 252 C 234 208 206 166 160 166 Z" fill="#FF8A3D"/>
-        <ellipse cx="160" cy="264" rx="50" ry="40" fill="#FFE9D2"/>
-      </g>
-      <g class="fx-paws">
-        <rect x="122" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-        <rect x="166" y="284" width="32" height="26" rx="13" fill="#FFD9B5" stroke="#EF7A2C" stroke-width="1.5"/>
-      </g>
-      
-      <g class="fx-neck">
-        <g class="fx-head">
-          <g class="fx-ear fx-ear-l">
-            <path d="M120 64 L110 18 L156 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M124 54 L116 30 L148 46 Z" fill="#FFCFA8"/>
-          </g>
-          <g class="fx-ear fx-ear-r">
-            <path d="M200 64 L210 18 L164 46 Z" fill="#FF8A3D" stroke="#FF8A3D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M196 54 L204 30 L172 46 Z" fill="#FFCFA8"/>
-          </g>
-          <path d="M160 52 C 116 52 94 82 94 114 C 94 150 124 170 160 170 C 196 170 226 150 226 114 C 226 82 204 52 160 52 Z" fill="#FF8A3D"/>
-          <path d="M160 104 C 134 104 118 120 118 138 C 118 158 138 170 160 170 C 182 170 202 158 202 138 C 202 120 186 104 160 104 Z" fill="#FFE9D2"/>
-          <g class="fx-eyes">
-            <g class="fx-eye fx-eye-l">
-              <ellipse cx="134" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="134" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="137" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-            <g class="fx-eye fx-eye-r">
-              <ellipse cx="186" cy="100" rx="12" ry="13" fill="#FFFDF8"/>
-              <circle class="fx-pupil" cx="186" cy="103" r="5.5" fill="#3A2A21"/>
-              <circle cx="189" cy="96" r="2.2" fill="#FFFFFF"/>
-            </g>
-          </g>
-          <g class="fx-squint">
-            <path d="M122 100 Q134 90 146 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M174 100 Q186 90 198 100" fill="none" stroke="#3A2A21" stroke-width="3.5" stroke-linecap="round"/>
-          </g>
-          <ellipse cx="112" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <ellipse cx="208" cy="124" rx="9" ry="5" fill="#FFB3A7" opacity=".85"/>
-          <path d="M152 122 Q160 116 168 122 Q164 132 160 133 Q156 132 152 122 Z" fill="#3A2A21"/>
-          <path d="M160 133 L160 139 M148 141 Q160 150 172 141" fill="none" stroke="#3A2A21" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-      </g>
-    </svg>
-            
-          </div>
-        </div>
-        <div class="chapter-copy">
-          <p class="eyebrow"><span class="eyebrow__num">The Note</span> The Story Continues</p>
-          <h2 class="chapter-title">The story keeps going.</h2>
-          <p class="pitch">Diagnosis. Cure. Something built to last. If that sounds like your kind of problem — as a collaborator, a client, or a curious mind — write to us.</p>
-          <p class="lede">One studio. Many ways in.</p>
-          <div class="chapter-actions">
-            <a class="lead-btn" href="mailto:jaredselasiegallant@gmail.com">Get in touch <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <div class="chapter-nav"><a class="back" href="#q6-join"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></a></div>
-          </div>
-          
-        </div>
-      </div>
-      </section>
-        <div class="marker-track" role="group" aria-label="Story chapters"><button class="marker" type="button" data-marker="q1-quiet" aria-label="Go to Prologue — The Quiet World"></button><button class="marker" type="button" data-marker="q2-us" aria-label="Go to Chapter One — Who We Are"></button><button class="marker" type="button" data-marker="q3-pillars" aria-label="Go to Chapter Two — What We Explore"></button><button class="marker" type="button" data-marker="q4-make" aria-label="Go to Chapter Three — Selected Works"></button><button class="marker" type="button" data-marker="q5-studio" aria-label="Go to Chapter Four — Inside GRIMS"></button><button class="marker" type="button" data-marker="q6-join" aria-label="Go to Chapter Five — Join the Studio"></button><button class="marker" type="button" data-marker="q7-end" aria-label="Go to The Note — The Story Continues"></button></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="GRIMS Studio — home">
+        <img src="./brand/grims-logo-horizontal.svg" alt="GRIMS Studio" width="1665" height="694" />
+      </a>
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="#studio">The Studio</a><a href="#disciplines">Disciplines</a><a href="#work">Selected Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn--primary btn--sm btn--contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open navigation menu">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
-    
+  </header>
+
+  <div class="menu" id="menu">
+    <nav class="menu__nav" aria-label="Mobile">
+      <a href="#studio"><span>01</span>The Studio</a><a href="#disciplines"><span>02</span>Disciplines</a><a href="#work"><span>03</span>Selected Work</a><a href="#about"><span>04</span>About</a><a href="#contact"><span>05</span>Contact</a>
+    </nav>
+    <div class="menu__foot">
+      <a href="mailto:jaredselasiegallant@gmail.com">jaredselasiegallant@gmail.com</a>
+      <a href="https://linkedin.com/in/jared-gallant" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <span>Cape Coast, Ghana</span>
+    </div>
+  </div>
+  <main id="main">
+
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <div class="hero__meta" data-enter style="--d:.04s">
+          <span>Creative technology studio <span class="dot">■</span></span>
+          <span>Cape Coast, Ghana</span>
+        </div>
+        <a class="hero__logo" href="#home" aria-label="GRIMS Studio" data-enter style="--d:.1s">
+          <img src="./brand/grims-logo-horizontal.svg" alt="GRIMS Studio" width="1665" height="694" />
+        </a>
+        <h1 class="hero__title" id="hero-title" data-enter style="--d:.16s">
+          <span class="line">Where</span>
+          <span class="line line--outline">disciplines</span>
+          <span class="line line--red">collide.</span>
+        </h1>
+        <p class="hero__sub" data-enter style="--d:.24s">Where ideas <em>become reality.</em></p>
+        <ul class="hero__tags" aria-label="Studio disciplines" data-enter style="--d:.3s">
+          <li>Creative technology</li>
+          <li>Design</li>
+          <li>Research</li>
+          <li>Innovation</li>
+        </ul>
+        <div class="hero__actions" data-enter style="--d:.36s">
+          <a class="btn btn--primary btn--lg" href="#studio">Explore the studio <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#about">Our approach</a>
+          <a class="link-arrow" href="#contact">Contact <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+        <p class="hero__statement" data-enter style="--d:.44s">
+          <strong>We don't just build technology.</strong> We build the people and ideas that move it forward.
+        </p>
+      </div>
+
+      <div class="hero__stage" data-mascot-stage data-enter style="--d:.2s" role="group" aria-label="Kit, the GRIMS Studio fox mascot">
+        <div class="stage-frame">
+          <div class="stage-halftone" aria-hidden="true"></div>
+          <div class="stage-grid" aria-hidden="true"></div>
+          <div class="stage-speed" aria-hidden="true"></div>
+          <div class="stage-meta" aria-hidden="true">
+            <span><span class="red">■</span> KIT / 001</span>
+            <span>Studio mascot</span>
+          </div>
+          <div class="stage-big" aria-hidden="true">FOX</div>
+          <div class="mascot-wrap">
+            <span class="mascot-shadow" aria-hidden="true"></span>
+            <img class="mascot-poster" src="./mascot/fox-poster.webp" alt="Kit, the GRIMS Studio fox mascot: a low-poly red, white and black sculpture sitting with its tail curled" width="600" height="600" decoding="async" />
+            <canvas class="mascot-canvas" id="mascot-canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="stage-sticker" aria-hidden="true">Live 3D<br />reactive mascot</div>
+          <div class="stage-status" aria-hidden="true">
+            <span class="status-dot"></span>
+            <span data-mascot-status>Loading Kit</span>
+          </div>
+          <span class="sr-only" data-mascot-note>Static poster fallback</span>
+        </div>
+        <span class="hero__rail" aria-hidden="true">GRIMS Studio / creative technology</span>
+      </div>
+    </section>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track"><div class="marquee__seq"><i aria-hidden="true"></i><span>Where disciplines collide</span><i aria-hidden="true"></i><span>Software</span><i aria-hidden="true"></i><span>Design</span><i aria-hidden="true"></i><span>Research</span><i aria-hidden="true"></i><span>Interactive media</span><i aria-hidden="true"></i><span>Emerging talent</span><i aria-hidden="true"></i><span>Cape Coast / GH</span><i aria-hidden="true"></i><span>Where disciplines collide</span><i aria-hidden="true"></i><span>Software</span><i aria-hidden="true"></i><span>Design</span><i aria-hidden="true"></i><span>Research</span><i aria-hidden="true"></i><span>Interactive media</span><i aria-hidden="true"></i><span>Emerging talent</span><i aria-hidden="true"></i><span>Cape Coast / GH</span></div><div class="marquee__seq"><i aria-hidden="true"></i><span>Where disciplines collide</span><i aria-hidden="true"></i><span>Software</span><i aria-hidden="true"></i><span>Design</span><i aria-hidden="true"></i><span>Research</span><i aria-hidden="true"></i><span>Interactive media</span><i aria-hidden="true"></i><span>Emerging talent</span><i aria-hidden="true"></i><span>Cape Coast / GH</span><i aria-hidden="true"></i><span>Where disciplines collide</span><i aria-hidden="true"></i><span>Software</span><i aria-hidden="true"></i><span>Design</span><i aria-hidden="true"></i><span>Research</span><i aria-hidden="true"></i><span>Interactive media</span><i aria-hidden="true"></i><span>Emerging talent</span><i aria-hidden="true"></i><span>Cape Coast / GH</span></div></div>
+  </div>
+    <section class="section section--studio" id="studio" aria-labelledby="studio-title">
+      <div class="wrap">
+        <div class="kicker" data-reveal>
+          <span class="kicker__num">01</span>
+          <span>The Studio</span>
+          <span class="kicker__rule" aria-hidden="true"></span>
+          <span class="kicker__end">Who we are</span>
+        </div>
+        <div class="studio-grid">
+          <h2 class="display display--xl" id="studio-title" data-reveal>
+            A studio built on <span class="mark">curiosity.</span>
+          </h2>
+          <div class="studio-copy" data-reveal style="--i:1">
+            <p class="lead">GRIMS Studio is a multidisciplinary creative technology studio bringing together developers, designers, researchers and emerging talent to explore ideas and build meaningful work.</p>
+            <p>We operate across software, digital design, interactive experiences, scientific exploration and experimental technology. We believe the most interesting ideas often emerge when different disciplines meet.</p>
+            <p>We are driven by curiosity, collaboration and the willingness to turn ideas into tangible experiences.</p>
+          </div>
+        </div>
+
+        <blockquote class="pullquote" data-reveal>
+          We don't just build technology. We build the people and ideas that move it forward.
+          <cite>GRIMS / studio principle</cite>
+        </blockquote>
+
+        <div class="approach-grid">
+          <article class="approach" data-reveal style="--i:0">
+            <span class="approach__num">01 / Multidisciplinary</span>
+            <h3>Different doors, one studio</h3>
+            <p>Developers, designers, researchers and emerging talent work inside the same practice — not four separate silos.</p>
+          </article>
+          <article class="approach" data-reveal style="--i:1">
+            <span class="approach__num">02 / Research-led</span>
+            <h3>Questions before answers</h3>
+            <p>We start with context, evidence and honest constraints, then prototype the clearest path forward.</p>
+          </article>
+          <article class="approach" data-reveal style="--i:2">
+            <span class="approach__num">03 / Build to learn</span>
+            <h3>Real work, honestly labelled</h3>
+            <p>We make tangible things, state their real status, and keep only what earns its place.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section section--ink" id="disciplines" aria-labelledby="disciplines-title">
+      <div class="wrap">
+        <div class="kicker" data-reveal>
+          <span class="kicker__num">02</span>
+          <span>Disciplines</span>
+          <span class="kicker__rule" aria-hidden="true"></span>
+          <span class="kicker__end">Four ways in</span>
+        </div>
+        <div class="disciplines-head">
+          <h2 class="display display--xl" id="disciplines-title" data-reveal>Four ways <span class="accent">in.</span></h2>
+          <p data-reveal style="--i:1">Engineering &amp; development. Creative &amp; design. Research &amp; innovation. Emerging talent. One studio, four doors into the same work.</p>
+        </div>
+        <div class="disciplines-grid">
+
+          <article class="discipline" data-reveal style="--i:0" aria-labelledby="disc-01">
+            <span class="discipline__num" aria-hidden="true">01</span>
+            <span class="div-mark" aria-hidden="true">EN</span>
+            <h3 id="disc-01">Engineering &amp; Development</h3>
+            <p>Software engineering, web and desktop applications, mobile experiences, AI-enabled tools, systems and experimental software.</p>
+            <ul class="work-tech" aria-label="Engineering focus areas"><li>Web &amp; desktop</li><li>Mobile</li><li>AI-enabled tools</li><li>Systems</li></ul>
+            <span class="discipline__foot">Division 01 / GRIMS</span>
+          </article>
+          <article class="discipline" data-reveal style="--i:1" aria-labelledby="disc-02">
+            <span class="discipline__num" aria-hidden="true">02</span>
+            <span class="div-mark" aria-hidden="true">CR</span>
+            <h3 id="disc-02">Creative &amp; Design</h3>
+            <p>Visual identity, UI/UX, digital art direction, motion graphics, illustration and interactive experiences.</p>
+            <ul class="work-tech" aria-label="Creative focus areas"><li>Brand &amp; identity</li><li>UI/UX</li><li>Motion</li><li>Illustration</li></ul>
+            <span class="discipline__foot">Division 02 / GRIMS</span>
+          </article>
+          <article class="discipline" data-reveal style="--i:2" aria-labelledby="disc-03">
+            <span class="discipline__num" aria-hidden="true">03</span>
+            <span class="div-mark" aria-hidden="true">RE</span>
+            <h3 id="disc-03">Research &amp; Innovation</h3>
+            <p>Biomedical technology, scientific exploration, emerging technologies, prototyping and experimental research.</p>
+            <ul class="work-tech" aria-label="Research focus areas"><li>Biomedical</li><li>Scientific exploration</li><li>Prototyping</li><li>Emerging tech</li></ul>
+            <span class="discipline__foot">Division 03 / GRIMS</span>
+          </article>
+          <article class="discipline" data-reveal style="--i:3" aria-labelledby="disc-04">
+            <span class="discipline__num" aria-hidden="true">04</span>
+            <span class="div-mark" aria-hidden="true">ET</span>
+            <h3 id="disc-04">Emerging Talent</h3>
+            <p>Mentorship, learning, internships and collaborative opportunities for people developing their abilities.</p>
+            <ul class="work-tech" aria-label="Emerging talent focus areas"><li>Mentorship</li><li>Learning</li><li>Collaboration</li><li>When available</li></ul>
+            <span class="discipline__foot">Division 04 / GRIMS</span>
+          </article>
+        </div>
+        <div class="discipline-notes">
+          <p data-reveal><strong>Research, stated honestly.</strong> Research &amp; innovation covers interests, concepts and active exploration. It does not imply medical validation, clinical outcomes or approved products.</p>
+          <p data-reveal style="--i:1"><strong>Emerging talent, without invented programmes.</strong> Mentorship, internships and collaboration are offered when they genuinely exist. Nothing here is a promise of employment or a formal scheme.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="kicker" data-reveal>
+          <span class="kicker__num">03</span>
+          <span>Selected Work</span>
+          <span class="kicker__rule" aria-hidden="true"></span>
+          <span class="kicker__end">Studio portfolio</span>
+        </div>
+        <div class="work-head">
+          <h2 class="display display--xl" id="work-title" data-reveal>Selected <span class="accent">work.</span></h2>
+          <p class="work-head__note" data-reveal style="--i:1">A studio portfolio, not a catalogue. Every project is listed with its real status. No download buttons, no invented clients, no borrowed results.</p>
+        </div>
+        <div class="work-list">
+
+        <article class="work-item" data-reveal style="--i:0">
+          <span class="work-num" aria-hidden="true">01</span>
+          <div class="work-body">
+            <div class="work-tags">
+              <span class="chip chip--status chip--active">Active</span>
+              <span class="chip chip--discipline">Engineering &amp; Development</span>
+            </div>
+            <h3>PocketLedger</h3>
+            <p class="work-desc">Offline-first personal finance platform. Cross-platform, built with Flutter. Formerly named InnOut. Ghana Cedi (GHS) default currency.</p>
+            <ul class="work-tech" aria-label="Built with"><li>Flutter</li><li>Dart</li><li>React Native</li><li>SQLite</li></ul>
+            <div class="work-actions">
+              <a class="link-arrow" href="https://github.com/jaredselasiegallant-sudo/pocket-ledger" target="_blank" rel="noopener noreferrer">View source <span class="arr" aria-hidden="true">↗</span></a><a class="link-arrow" href="https://github.com/jaredselasiegallant-sudo/pocket-ledger-rn" target="_blank" rel="noopener noreferrer">React Native build <span class="arr" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div class="work-media" role="img" aria-label="No public visual for PocketLedger yet">
+            <div class="work-plate">
+              <span class="work-plate__tag">Engineering &amp; Development</span>
+              <span class="work-plate__mono" aria-hidden="true">PO</span>
+              <span class="work-plate__label">No public visual yet</span>
+            </div>
+          </div>
+        </article>
+        <article class="work-item" data-reveal style="--i:1">
+          <span class="work-num" aria-hidden="true">02</span>
+          <div class="work-body">
+            <div class="work-tags">
+              <span class="chip chip--status chip--active">Active</span>
+              <span class="chip chip--discipline">Engineering &amp; Development</span>
+            </div>
+            <h3>Project Nexus</h3>
+            <p class="work-desc">Full-screen living-room media hub for Fedora Linux. Native Rust + gtk4-rs GNOME Flatpak app, rewritten from an earlier FastAPI/web stack.</p>
+            <ul class="work-tech" aria-label="Built with"><li>Rust</li><li>gtk4-rs</li><li>Flatpak</li></ul>
+            <div class="work-actions">
+              <span class="work-note">No public link yet</span>
+            </div>
+          </div>
+
+          <div class="work-media">
+            <img src="./screenshots/project-nexus.webp" alt="Project Nexus — project visual" width="1280" height="900" loading="lazy" decoding="async" />
+          </div>
+        </article>
+        <article class="work-item" data-reveal style="--i:2">
+          <span class="work-num" aria-hidden="true">03</span>
+          <div class="work-body">
+            <div class="work-tags">
+              <span class="chip chip--status chip--in-development">In development</span>
+              <span class="chip chip--discipline">Creative &amp; Design</span>
+            </div>
+            <h3>Grimoire: Astral Architect</h3>
+            <p class="work-desc">Cozy base-builder / idle RPG with gesture-based spell casting, familiar bonding, and alchemical crafting. 100% offline game built with .NET 8, C#, WPF, SkiaSharp and SQLite, with automated CI/CD build and release workflows on GitHub.</p>
+            <ul class="work-tech" aria-label="Built with"><li>.NET 8</li><li>C#</li><li>WPF</li><li>SkiaSharp</li><li>SQLite</li></ul>
+            <div class="work-actions">
+              <a class="link-arrow" href="https://github.com/jaredselasiegallant-sudo/grimoire-astral-architect" target="_blank" rel="noopener noreferrer">View source <span class="arr" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div class="work-media" role="img" aria-label="No public visual for Grimoire: Astral Architect yet">
+            <div class="work-plate">
+              <span class="work-plate__tag">Creative &amp; Design</span>
+              <span class="work-plate__mono" aria-hidden="true">GA</span>
+              <span class="work-plate__label">No public visual yet</span>
+            </div>
+          </div>
+        </article>
+        <article class="work-item" data-reveal style="--i:3">
+          <span class="work-num" aria-hidden="true">04</span>
+          <div class="work-body">
+            <div class="work-tags">
+              <span class="chip chip--status chip--completed">Completed</span>
+              <span class="chip chip--discipline">Creative &amp; Design</span>
+            </div>
+            <h3>The Pink Whisk</h3>
+            <p class="work-desc">Commercial bakery website. Full UI design, layout architecture, and deployment strategy including pastry catalog, order/contact form, and custom-pastry photo upload.</p>
+            <ul class="work-tech" aria-label="Built with"><li>Penpot</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <div class="work-actions">
+              <a class="link-arrow" href="https://the-pinkwhisk.vercel.app/" target="_blank" rel="noopener noreferrer">Visit live site <span class="arr" aria-hidden="true">↗</span></a><a class="link-arrow" href="https://github.com/jaredselasiegallant-sudo/The-pinkwhisk" target="_blank" rel="noopener noreferrer">View source <span class="arr" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div class="work-media">
+            <img src="./screenshots/the-pink-whisk.webp" alt="The Pink Whisk — project visual" width="1280" height="900" loading="lazy" decoding="async" />
+          </div>
+        </article>
+        <article class="work-item" data-reveal style="--i:4">
+          <span class="work-num" aria-hidden="true">05</span>
+          <div class="work-body">
+            <div class="work-tags">
+              <span class="chip chip--status chip--planned">Planned</span>
+              <span class="chip chip--discipline">Creative &amp; Design</span>
+            </div>
+            <h3>Artwork Portfolio App</h3>
+            <p class="work-desc">Flutter gallery app with glassmorphic white/purple design, auth, upload, edit, and cross-platform sync.</p>
+            <ul class="work-tech" aria-label="Built with"><li>Flutter</li><li>Dart</li></ul>
+            <div class="work-actions">
+              <span class="work-note">No public link yet</span>
+            </div>
+          </div>
+
+          <div class="work-media" role="img" aria-label="No public visual for Artwork Portfolio App yet">
+            <div class="work-plate">
+              <span class="work-plate__tag">Creative &amp; Design</span>
+              <span class="work-plate__mono" aria-hidden="true">AP</span>
+              <span class="work-plate__label">No public visual yet</span>
+            </div>
+          </div>
+        </article>
+        <article class="work-item" data-reveal style="--i:5">
+          <span class="work-num" aria-hidden="true">06</span>
+          <div class="work-body">
+            <div class="work-tags">
+              <span class="chip chip--status chip--concept">Concept</span>
+              <span class="chip chip--discipline">Creative &amp; Design</span>
+            </div>
+            <h3>Gamified Book Reader</h3>
+            <p class="work-desc">Android reading app with gamification, inspired by Duolingo, Kuro Reader, and Yak Reader.</p>
+            <ul class="work-tech" aria-label="Built with"><li>Android</li></ul>
+            <div class="work-actions">
+              <span class="work-note">No public link yet</span>
+            </div>
+          </div>
+
+          <div class="work-media" role="img" aria-label="No public visual for Gamified Book Reader yet">
+            <div class="work-plate">
+              <span class="work-plate__tag">Creative &amp; Design</span>
+              <span class="work-plate__mono" aria-hidden="true">GB</span>
+              <span class="work-plate__label">No public visual yet</span>
+            </div>
+          </div>
+        </article>
+        <article class="work-item" data-reveal style="--i:6">
+          <span class="work-num" aria-hidden="true">07</span>
+          <div class="work-body">
+            <div class="work-tags">
+              <span class="chip chip--status chip--concept">Concept</span>
+              <span class="chip chip--discipline">Research &amp; Innovation</span>
+            </div>
+            <h3>Personal AI Assistant</h3>
+            <p class="work-desc">Linux PC + Android assistant that works with local files, with a growing companion mascot.</p>
+            <ul class="work-tech" aria-label="Built with"><li>Linux</li><li>Android</li></ul>
+            <div class="work-actions">
+              <span class="work-note">No public link yet</span>
+            </div>
+          </div>
+
+          <div class="work-media" role="img" aria-label="No public visual for Personal AI Assistant yet">
+            <div class="work-plate">
+              <span class="work-plate__tag">Research &amp; Innovation</span>
+              <span class="work-plate__mono" aria-hidden="true">PA</span>
+              <span class="work-plate__label">No public visual yet</span>
+            </div>
+          </div>
+        </article>
+        </div>
+        <div class="work-foot" data-reveal>
+          <p>More experiments live in the studio, not on a shelf. If you want to talk through a project, a prototype or a research question, write directly.</p>
+          <a class="link-arrow" href="#contact">Start a conversation <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="kicker" data-reveal>
+          <span class="kicker__num">04</span>
+          <span>About the Studio</span>
+          <span class="kicker__rule" aria-hidden="true"></span>
+          <span class="kicker__end">People &amp; purpose</span>
+        </div>
+        <div class="about-grid">
+          <div data-reveal>
+            <div class="founder-card">
+              <div class="founder-card__top">
+                <span class="founder-mark"><img src="./brand/grims-mark.svg" alt="" width="16" height="16" /></span>
+                <span class="founder-card__label">Founder<br />&amp; lead</span>
+              </div>
+              <h3>Jared Selasie Gallant</h3>
+              <p class="founder-card__role">Founder · Biomedical Sciences Researcher &amp; Developer</p>
+              <div class="founder-card__meta">
+                <span><span>Based</span><span>Cape Coast, Ghana</span></span>
+                <span><span>Studio</span><span>Independent</span></span>
+                <span><span>Focus</span><span>Technology / design / research</span></span>
+              </div>
+              <div class="founder-card__links">
+                <a class="btn btn--ghost btn--sm" href="mailto:jaredselasiegallant@gmail.com">Email</a><a class="btn btn--ghost btn--sm" href="https://linkedin.com/in/jared-gallant" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="btn btn--ghost btn--sm" href="https://github.com/jaredselasiegallant-sudo" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-copy" data-reveal style="--i:1">
+            <h2 class="display display--lg" id="about-title">Founder-led.<br />Curiosity-driven.</h2>
+            <p><strong>GRIMS Studio is an independent creative technology studio based in Cape Coast, Ghana.</strong> It was founded by Jared Selasie Gallant, a biomedical sciences researcher and developer, as a place for software, design, research and emerging talent to meet.</p>
+            <p>Alongside studio work, Jared leads media and communications for the Association of Biomedical Sciences Students (ABSS) at the University of Cape Coast, and founded its editorial sub-committee, producing the weekly publication <em>VOBS</em>.</p>
+            <p>The studio is currently building its body of work and is open to collaborations that fit its disciplines. Its research background is in biomedical science — including histopathology and the effects of heavy-metal contamination from illegal mining (<em>galamsey</em>) — treated as exploration, not as clinical claims.</p>
+
+            <dl class="about-facts">
+              <div class="about-fact">
+                <dt>Base</dt>
+                <dd>Cape Coast, Ghana</dd>
+              </div>
+              <div class="about-fact">
+                <dt>Practice</dt>
+                <dd>Software · design · research</dd>
+              </div>
+              <div class="about-fact">
+                <dt>Background</dt>
+                <dd>BSc Biomedical Science (2026), University of Cape Coast</dd>
+              </div>
+              <div class="about-fact">
+                <dt>Current stage</dt>
+                <dd>Independent, founder-led, building</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="values-head" data-reveal>
+          <h3>What we stand for</h3>
+          <span>05 principles / one studio</span>
+        </div>
+        <div class="values-grid">
+
+          <article class="value" data-reveal style="--i:0">
+            <span class="value__num">01</span>
+            <h4>Curiosity before convention</h4>
+            <p>We start with questions, not templates. The interesting answer is rarely the obvious one.</p>
+          </article>
+          <article class="value" data-reveal style="--i:1">
+            <span class="value__num">02</span>
+            <h4>Build through collaboration</h4>
+            <p>Different disciplines make better work. Designers, developers and researchers share the same table.</p>
+          </article>
+          <article class="value" data-reveal style="--i:2">
+            <span class="value__num">03</span>
+            <h4>Learn by making</h4>
+            <p>Prototypes teach faster than presentations. We build small, test honestly and iterate.</p>
+          </article>
+          <article class="value" data-reveal style="--i:3">
+            <span class="value__num">04</span>
+            <h4>Experiment with purpose</h4>
+            <p>Curiosity needs direction. We explore ideas that can become useful, durable things.</p>
+          </article>
+          <article class="value" data-reveal style="--i:4">
+            <span class="value__num">05</span>
+            <h4>Respect craft and detail</h4>
+            <p>The last ten percent is the work. Typography, performance, accessibility and finish matter.</p>
+          </article>
+        </div>
+
+        <dl class="stage-band" data-reveal>
+          <div class="stage-band__cell"><dt>Studio</dt><dd>Independent</dd></div>
+          <div class="stage-band__cell"><dt>Based</dt><dd>Cape Coast</dd></div>
+          <div class="stage-band__cell"><dt>Stage</dt><dd>Building &amp; collaborating</dd></div>
+          <div class="stage-band__cell"><dt>Open to</dt><dd>Good ideas</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="kicker" data-reveal>
+          <span class="kicker__num">05</span>
+          <span>Contact / Collaborate</span>
+          <span class="kicker__rule" aria-hidden="true"></span>
+          <span class="kicker__end">Direct line</span>
+        </div>
+        <div class="contact-head">
+          <h2 class="display display--xl" id="contact-title" data-reveal>Let's make<br />something.</h2>
+          <p data-reveal style="--i:1">A project, a research question, a collaboration, or a first step into the studio — the door is the same. No forms, no funnels, no account.</p>
+        </div>
+        <a class="contact-mail" href="mailto:jaredselasiegallant@gmail.com" data-reveal>
+          jaredselasiegallant@gmail.com <span class="arr" aria-hidden="true">↗</span>
+        </a>
+        <div class="contact-grid">
+          <div data-reveal>
+            <h3>What to write about</h3>
+            <ul class="contact-list">
+              <li><span>01</span>General enquiries</li>
+              <li><span>02</span>Creative &amp; technical collaboration</li>
+              <li><span>03</span>Research conversations</li>
+              <li><span>04</span>Project proposals</li>
+              <li><span>05</span>Emerging-talent conversations</li>
+            </ul>
+          </div>
+          <div class="contact-direct" data-reveal style="--i:1">
+            <h3>The direct line</h3>
+            <p>Email is the studio's front door. Every message reaches a person, not a ticket queue. Nothing here implies that roles, internships or applications are open.</p>
+            <div class="contact-actions">
+              <a class="btn btn--yellow" href="mailto:jaredselasiegallant@gmail.com">Write to the studio <span aria-hidden="true">↗</span></a>
+              <button class="btn btn--ghost" type="button" data-copy-email="jaredselasiegallant@gmail.com">Copy email</button>
+              <a class="btn btn--ghost" href="https://linkedin.com/in/jared-gallant" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a class="btn btn--ghost" href="https://github.com/jaredselasiegallant-sudo" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-<footer class="story-credit">
-    <img class="footer-logo" src="./grims-logo-horizontal.svg" alt="Grims Studio" height="26" />
-    <span class="quiet">© 2026 Grims Studio</span>
-    <a href="mailto:jaredselasiegallant@gmail.com">Email</a>
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#home" aria-label="GRIMS Studio — back to top">
+          <img src="./brand/grims-logo-horizontal.svg" alt="GRIMS Studio" width="1665" height="694" />
+        </a>
+        <p>Creative technology studio. Engineering, design, research and emerging talent — built in Cape Coast, Ghana.</p>
+        <a class="footer-mail" href="mailto:jaredselasiegallant@gmail.com">jaredselasiegallant@gmail.com</a>
+      </div>
+      <div class="footer-col">
+        <h3>Studio</h3>
+        <ul>
+          <li><a href="#studio">The Studio</a></li>
+          <li><a href="#disciplines">Disciplines</a></li>
+          <li><a href="#work">Selected Work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Disciplines</h3>
+        <ul>
+          <li><a href="#disciplines">Engineering</a></li>
+          <li><a href="#disciplines">Creative</a></li>
+          <li><a href="#disciplines">Research</a></li>
+          <li><a href="#disciplines">Emerging Talent</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Connect</h3>
+        <ul>
+          <li><a href="https://linkedin.com/in/jared-gallant" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li><li><a href="https://github.com/jaredselasiegallant-sudo" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+          <li><a href="mailto:jaredselasiegallant@gmail.com">Email ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">
+      <span>GRIMS</span>
+      <em>Cape Coast · GH</em>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 GRIMS Studio · Independent studio</span>
+      <span>Where disciplines collide.</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
   </footer>
-  <script type="module" src="./transitions.js"></script>
-  <script type="module" src="./story.js"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./site.js"></script>
+  <script type="module" src="./mascot.js"></script>
 </body>
 </html>

@@ -1,19 +1,24 @@
 ---
 name: "Jared Selasie Gallant"
-company_name: "Grims Studio"
-role: "Biomedical Sciences Researcher & Lead Developer"
-tagline: "Clear Diagnosis, Clean Cure."
+company_name: "GRIMS Studio"
+role: "Founder · Biomedical Sciences Researcher & Developer"
+tagline: "Where disciplines collide. Where ideas become reality."
 location: "Cape Coast, Ghana"
 email: "jaredselasiegallant@gmail.com"
 socials:
   linkedin: "https://linkedin.com/in/jared-gallant"
+  github: "https://github.com/jaredselasiegallant-sudo"
 ---
 
 # About
 
-**Grims Studio** operates at the intersection of medical science, offline-first software architecture, and user-centered interface design. Built on the ethos *Clear Diagnosis, Clean Cure*, its work applies scientific precision to both biological research and software engineering. It focuses on diagnosing real-world friction, from cellular damage caused by heavy-metal pollution to unreliable internet connectivity, and engineering targeted, durable solutions.
+**GRIMS Studio** is a multidisciplinary creative technology studio in Cape Coast, Ghana. It brings together software engineering, design, research and emerging talent to explore ideas and build meaningful work.
 
-The studio's application suite prioritises privacy, local-first performance, and seamless user experience. Alongside software, Grims Studio leads digital media design and brand architecture, supporting academic publications like *VOBS* for the Association of Biomedical Sciences Students (ABSS) and commercial web layouts like *The Pink Whisk*.
+The studio operates across software, digital design, interactive experiences, scientific exploration and experimental technology. Its founding ethos, *Clear Diagnosis, Clean Cure*, still shapes the approach: understand the real friction first, then build a targeted, durable response.
+
+Alongside product and interface work, GRIMS leads digital media design and brand architecture, supporting academic publications such as *VOBS* for the Association of Biomedical Sciences Students (ABSS) and commercial web work such as *The Pink Whisk*.
+
+The studio is independent and founder-led. It is currently building its body of work and is open to collaborations that fit its disciplines.
 
 ## Research
 
